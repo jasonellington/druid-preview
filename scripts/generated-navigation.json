@@ -1,0 +1,486 @@
+[
+  {
+    "tab": "Introduction",
+    "groups": [
+      {
+        "group": "Overview",
+        "pages": [
+          "design/index"
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Getting started",
+    "groups": [
+      {
+        "group": "Getting started",
+        "pages": [
+          "tutorials/index",
+          "operations/single-server",
+          "tutorials/docker",
+          "tutorials/cluster",
+          {
+            "group": "Ingestion tutorials",
+            "pages": [
+              "tutorials/tutorial-msq-extern",
+              "tutorials/tutorial-kafka",
+              "tutorials/tutorial-rollup",
+              "tutorials/tutorial-ingestion-spec",
+              "tutorials/tutorial-transform",
+              "tutorials/tutorial-msq-convert-spec"
+            ]
+          },
+          {
+            "group": "Data management tutorials",
+            "pages": [
+              "tutorials/tutorial-retention",
+              "tutorials/tutorial-append-data",
+              "tutorials/tutorial-update-data",
+              "tutorials/tutorial-compaction",
+              "tutorials/tutorial-delete-data",
+              "tutorials/tutorial-latest-by"
+            ]
+          },
+          {
+            "group": "Querying tutorials",
+            "pages": [
+              "tutorials/tutorial-query",
+              "tutorials/tutorial-sql-query-view",
+              "tutorials/tutorial-unnest-arrays",
+              "tutorials/tutorial-query-deep-storage",
+              "tutorials/tutorial-latest-by",
+              "tutorials/tutorial-extern"
+            ]
+          },
+          "tutorials/tutorial-sketches-theta",
+          "tutorials/tutorial-jdbc",
+          {
+            "group": "Other tutorials",
+            "pages": [
+              "tutorials/tutorial-kerberos-hadoop"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Design",
+    "groups": [
+      {
+        "group": "Design",
+        "pages": [
+          "design/architecture",
+          {
+            "group": "Services",
+            "pages": [
+              "design/coordinator",
+              "design/overlord",
+              "design/broker",
+              "design/router",
+              "design/historical",
+              "design/middlemanager",
+              "design/peons",
+              "design/indexer"
+            ]
+          },
+          "design/storage",
+          "design/segments",
+          "design/deep-storage",
+          "design/metadata-storage",
+          "design/zookeeper"
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Ingestion",
+    "groups": [
+      {
+        "group": "Ingestion",
+        "pages": [
+          "ingestion/index",
+          {
+            "group": "Ingestion concepts",
+            "pages": [
+              "ingestion/data-formats",
+              "ingestion/input-sources",
+              "ingestion/schema-model",
+              "ingestion/rollup",
+              "ingestion/partitioning",
+              "ingestion/tasks"
+            ]
+          },
+          {
+            "group": "SQL-based batch",
+            "pages": [
+              "multi-stage-query/index",
+              "multi-stage-query/concepts",
+              "multi-stage-query/security",
+              "multi-stage-query/examples",
+              "multi-stage-query/reference",
+              "multi-stage-query/known-issues"
+            ]
+          },
+          {
+            "group": "Streaming",
+            "pages": [
+              "ingestion/streaming",
+              "ingestion/supervisor",
+              "ingestion/kafka-ingestion",
+              "ingestion/kinesis-ingestion"
+            ]
+          },
+          {
+            "group": "Classic batch",
+            "pages": [
+              "ingestion/native-batch"
+            ]
+          },
+          "ingestion/ingestion-spec",
+          "ingestion/schema-design",
+          "ingestion/concurrent-append-replace",
+          "ingestion/faq"
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Data management",
+    "groups": [
+      {
+        "group": "Data management",
+        "pages": [
+          "data-management/index",
+          "data-management/update",
+          "data-management/delete",
+          "data-management/schema-changes",
+          {
+            "group": "Compaction",
+            "pages": [
+              "data-management/compaction",
+              "data-management/automatic-compaction",
+              "data-management/manual-compaction",
+              "data-management/cascading-reindexing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Querying",
+    "groups": [
+      {
+        "group": "Querying",
+        "pages": [
+          {
+            "group": "Druid SQL",
+            "pages": [
+              "querying/sql",
+              "querying/sql-functions",
+              "querying/tips-good-queries",
+              "querying/query-from-deep-storage",
+              "querying/sql-data-types",
+              "querying/sql-operators",
+              "querying/sql-scalar",
+              "querying/sql-aggregations",
+              "querying/sql-window-functions",
+              "querying/sql-array-functions",
+              "querying/sql-multivalue-string-functions",
+              "querying/sql-json-functions",
+              "querying/sql-query-context",
+              "querying/sql-metadata-tables",
+              "querying/sql-translation",
+              "querying/sql-jdbc",
+              "querying/sql-jdbc-avatica"
+            ]
+          },
+          "querying/querying",
+          "querying/query-processing",
+          "querying/projections",
+          "querying/query-execution",
+          "querying/dart",
+          "querying/troubleshooting",
+          {
+            "group": "Concepts",
+            "pages": [
+              "querying/datasource",
+              "querying/joins",
+              {
+                "group": "Lookups",
+                "pages": [
+                  "querying/lookups",
+                  "querying/lookups-cached-global",
+                  "querying/kafka-extraction-namespace"
+                ]
+              },
+              "querying/multi-value-dimensions",
+              "querying/arrays",
+              "querying/nested-columns",
+              "querying/multitenancy",
+              "querying/caching",
+              "querying/using-caching",
+              "querying/query-context",
+              "querying/query-context-reference",
+              "querying/vectorization"
+            ]
+          },
+          {
+            "group": "Native query types",
+            "pages": [
+              "querying/timeseriesquery",
+              "querying/topnquery",
+              "querying/groupbyquery",
+              "querying/scan-query",
+              "querying/searchquery",
+              "querying/timeboundaryquery",
+              "querying/segmentmetadataquery",
+              "querying/datasourcemetadataquery"
+            ]
+          },
+          {
+            "group": "Native query components",
+            "pages": [
+              "querying/filters",
+              "querying/granularities",
+              "querying/dimensionspecs",
+              "querying/aggregations",
+              "querying/post-aggregations",
+              "querying/math-expr",
+              "querying/having",
+              "querying/limitspec",
+              "querying/topnmetricspec",
+              "querying/sorting-orders",
+              "querying/virtual-columns",
+              "querying/geo"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "API reference",
+    "groups": [
+      {
+        "group": "API reference",
+        "pages": [
+          "api-reference/api-reference",
+          {
+            "group": "HTTP APIs",
+            "pages": [
+              "api-reference/sql-api",
+              "api-reference/sql-ingestion-api",
+              "api-reference/json-querying-api",
+              "api-reference/tasks-api",
+              "api-reference/supervisor-api",
+              "api-reference/retention-rules-api",
+              "api-reference/data-management-api",
+              "api-reference/automatic-compaction-api",
+              "api-reference/lookups-api",
+              "api-reference/service-status-api",
+              "api-reference/dynamic-configuration-api",
+              "api-reference/legacy-metadata-api"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Configuration",
+    "groups": [
+      {
+        "group": "Configuration",
+        "pages": [
+          "configuration/index",
+          "configuration/extensions",
+          "configuration/logging"
+        ]
+      },
+      {
+        "group": "Core extensions",
+        "pages": [
+          "development/extensions-core/approximate-histograms",
+          "development/extensions-core/avro",
+          "development/extensions-core/azure",
+          "development/extensions-core/bloom-filter",
+          "development/extensions-core/catalog",
+          "development/extensions-core/datasketches-extension",
+          "development/extensions-core/datasketches-hll",
+          "development/extensions-core/datasketches-kll",
+          "development/extensions-core/datasketches-quantiles",
+          "development/extensions-core/datasketches-theta",
+          "development/extensions-core/datasketches-tuple",
+          "development/extensions-core/druid-aws-rds",
+          "development/extensions-core/druid-basic-security",
+          "development/extensions-core/druid-kerberos",
+          "development/extensions-core/druid-lookups",
+          "development/extensions-core/druid-pac4j",
+          "development/extensions-core/examples",
+          "development/extensions-core/google",
+          "development/extensions-core/hdfs",
+          "development/extensions-core/k8s-jobs",
+          "development/extensions-core/kubernetes",
+          "development/extensions-core/mysql",
+          "development/extensions-core/orc",
+          "development/extensions-core/parquet",
+          "development/extensions-core/postgresql",
+          "development/extensions-core/protobuf",
+          "development/extensions-core/s3",
+          "development/extensions-core/simple-client-sslcontext",
+          "development/extensions-core/stats",
+          "development/extensions-core/test-stats"
+        ]
+      },
+      {
+        "group": "Community extensions",
+        "pages": [
+          "development/extensions-contrib/aliyun-oss-extensions",
+          "development/extensions-contrib/ambari-metrics-emitter",
+          "development/extensions-contrib/cassandra",
+          "development/extensions-contrib/cloudfiles",
+          "development/extensions-contrib/compressed-big-decimal",
+          "development/extensions-contrib/consul",
+          "development/extensions-contrib/ddsketch-quantiles",
+          "development/extensions-contrib/delta-lake",
+          "development/extensions-contrib/distinctcount",
+          "development/extensions-contrib/druid-exact-count-bitmap",
+          "development/extensions-contrib/druid-opa-authorizer",
+          "development/extensions-contrib/druid-ranger-security",
+          "development/extensions-contrib/gce-extensions",
+          "development/extensions-contrib/graphite",
+          "development/extensions-contrib/iceberg",
+          "development/extensions-contrib/influx",
+          "development/extensions-contrib/influxdb-emitter",
+          "development/extensions-contrib/kafka-emitter",
+          "development/extensions-contrib/momentsketch-quantiles",
+          "development/extensions-contrib/moving-average-query",
+          "development/extensions-contrib/openlineage-emitter",
+          "development/extensions-contrib/opentsdb-emitter",
+          "development/extensions-contrib/prometheus",
+          "development/extensions-contrib/rabbit-stream-ingestion",
+          "development/extensions-contrib/redis-cache",
+          "development/extensions-contrib/spectator-histogram",
+          "development/extensions-contrib/sqlserver",
+          "development/extensions-contrib/statsd",
+          "development/extensions-contrib/tdigestsketch-quantiles",
+          "development/extensions-contrib/thrift",
+          "development/extensions-contrib/time-min-max",
+          "development/extensions-contrib/tsfile"
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Operations",
+    "groups": [
+      {
+        "group": "Operations",
+        "pages": [
+          "api-reference/automatic-compaction-api",
+          "operations/web-console",
+          "operations/java",
+          "operations/durable-storage",
+          {
+            "group": "Security",
+            "pages": [
+              "operations/security-overview",
+              "operations/security-user-auth",
+              "operations/auth-ldap",
+              "operations/password-provider",
+              "operations/dynamic-config-provider",
+              "operations/tls-support"
+            ]
+          },
+          {
+            "group": "Performance tuning",
+            "pages": [
+              "operations/basic-cluster-tuning",
+              "operations/segment-optimization",
+              "operations/mixed-workloads",
+              "operations/http-compression",
+              "operations/clean-metadata-store"
+            ]
+          },
+          {
+            "group": "Monitoring",
+            "pages": [
+              "operations/request-logging",
+              "operations/metrics",
+              "operations/alerts"
+            ]
+          },
+          "operations/high-availability",
+          "operations/rolling-updates",
+          "operations/rule-configuration",
+          "operations/migrate-from-firehose-ingestion",
+          {
+            "group": "Misc",
+            "pages": [
+              "operations/dump-segment",
+              "operations/reset-cluster",
+              "operations/insert-segment-to-db",
+              "operations/pull-deps",
+              "operations/deep-storage-migration",
+              "operations/export-metadata",
+              "operations/metadata-migration"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Development",
+    "groups": [
+      {
+        "group": "Development",
+        "pages": [
+          "development/overview",
+          "development/modules",
+          "development/javascript",
+          "development/build",
+          "development/versioning",
+          "development/docs-contribute",
+          "development/experimental"
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Release info",
+    "groups": [
+      {
+        "group": "Release info",
+        "pages": [
+          "release-info/release-notes",
+          "release-info/upgrade-notes",
+          {
+            "group": "Migration guides",
+            "pages": [
+              "release-info/migration-guide",
+              "release-info/migr-mvd-array",
+              "release-info/migr-front-coded-dict",
+              "release-info/migr-subquery-limit",
+              "release-info/migr-ansi-sql-null"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "More",
+    "groups": [
+      {
+        "group": "Additional topics",
+        "pages": [
+          "misc/papers-and-talks"
+        ]
+      }
+    ]
+  }
+]

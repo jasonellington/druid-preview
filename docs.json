@@ -1,0 +1,1019 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "luma",
+  "version": 2,
+  "name": "Apache Druid",
+  "description": "Apache Druid is a real-time analytics database for sub-second OLAP queries on streaming and batch data at scale.",
+  "colors": {
+    "primary": "#0E7490",
+    "light": "#5CE6EE",
+    "dark": "#0E7490"
+  },
+  "logo": {
+    "light": "/logo/druid-wordmark-light.svg",
+    "dark": "/logo/druid-wordmark-white.svg",
+    "href": "/"
+  },
+  "favicon": "/favicon.png",
+  "appearance": {
+    "default": "dark",
+    "strict": false
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#09090B"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Geist",
+      "weight": 600
+    },
+    "body": {
+      "family": "Geist",
+      "weight": 400
+    }
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs",
+    "codeblocks": {
+      "theme": {
+        "light": "github-light-default",
+        "dark": "github-dark-default"
+      }
+    }
+  },
+  "metadata": {
+    "timestamp": true
+  },
+  "variables": {
+    "DRUIDVERSION": "39.0.0"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Community",
+        "href": "https://druid.apache.org/community/"
+      }
+    ],
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/apache/druid"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Home",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "tab": "Docs",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "tutorials/overview",
+              "design/index"
+            ]
+          },
+          {
+            "group": "Getting started",
+            "pages": [
+              "tutorials/index",
+              "operations/single-server",
+              "tutorials/docker",
+              "tutorials/cluster",
+              {
+                "group": "Ingestion tutorials",
+                "pages": [
+                  "tutorials/tutorial-msq-extern",
+                  "tutorials/tutorial-kafka",
+                  "tutorials/tutorial-rollup",
+                  "tutorials/tutorial-ingestion-spec",
+                  "tutorials/tutorial-transform",
+                  "tutorials/tutorial-msq-convert-spec"
+                ]
+              },
+              {
+                "group": "Data management tutorials",
+                "pages": [
+                  "tutorials/tutorial-retention",
+                  "tutorials/tutorial-append-data",
+                  "tutorials/tutorial-update-data",
+                  "tutorials/tutorial-compaction",
+                  "tutorials/tutorial-delete-data",
+                  "tutorials/tutorial-latest-by"
+                ]
+              },
+              {
+                "group": "Querying tutorials",
+                "pages": [
+                  "tutorials/tutorial-query",
+                  "tutorials/tutorial-sql-query-view",
+                  "tutorials/tutorial-unnest-arrays",
+                  "tutorials/tutorial-query-deep-storage",
+                  "tutorials/tutorial-latest-by",
+                  "tutorials/tutorial-extern"
+                ]
+              },
+              "tutorials/tutorial-sketches-theta",
+              "tutorials/tutorial-jdbc",
+              {
+                "group": "Other tutorials",
+                "pages": [
+                  "tutorials/tutorial-kerberos-hadoop"
+                ]
+              },
+              {
+                "group": "Additional tutorials",
+                "pages": [
+                  "tutorials/tutorial-batch",
+                  "tutorials/tutorial-batch-native",
+                  "tutorials/tutorial-sql-null"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Design",
+            "pages": [
+              "design/overview",
+              "design/architecture",
+              {
+                "group": "Services",
+                "pages": [
+                  "design/coordinator",
+                  "design/overlord",
+                  "design/broker",
+                  "design/router",
+                  "design/historical",
+                  "design/middlemanager",
+                  "design/peons",
+                  "design/indexer"
+                ]
+              },
+              "design/storage",
+              "design/segments",
+              "design/deep-storage",
+              "design/metadata-storage",
+              "design/zookeeper",
+              "design/indexing-service"
+            ]
+          },
+          {
+            "group": "Ingestion",
+            "pages": [
+              "ingestion/overview",
+              "ingestion/index",
+              {
+                "group": "Ingestion concepts",
+                "pages": [
+                  "ingestion/data-formats",
+                  "ingestion/input-sources",
+                  "ingestion/schema-model",
+                  "ingestion/rollup",
+                  "ingestion/partitioning",
+                  "ingestion/tasks"
+                ]
+              },
+              {
+                "group": "SQL-based batch",
+                "pages": [
+                  "multi-stage-query/index",
+                  "multi-stage-query/concepts",
+                  "multi-stage-query/security",
+                  "multi-stage-query/examples",
+                  "multi-stage-query/reference",
+                  "multi-stage-query/known-issues"
+                ]
+              },
+              {
+                "group": "Streaming",
+                "pages": [
+                  "ingestion/streaming",
+                  "ingestion/supervisor",
+                  "ingestion/kafka-ingestion",
+                  "ingestion/kinesis-ingestion"
+                ]
+              },
+              {
+                "group": "Classic batch",
+                "pages": [
+                  "ingestion/native-batch"
+                ]
+              },
+              "ingestion/ingestion-spec",
+              "ingestion/schema-design",
+              "ingestion/concurrent-append-replace",
+              "ingestion/faq",
+              {
+                "group": "Legacy ingestion",
+                "pages": [
+                  "ingestion/hadoop",
+                  "ingestion/native-batch-firehose",
+                  "ingestion/native-batch-simple-task",
+                  "ingestion/standalone-realtime",
+                  "ingestion/tranquility"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Data management",
+            "pages": [
+              "data-management/index",
+              "data-management/update",
+              "data-management/delete",
+              "data-management/schema-changes",
+              {
+                "group": "Compaction",
+                "pages": [
+                  "data-management/compaction",
+                  "data-management/automatic-compaction",
+                  "data-management/manual-compaction",
+                  "data-management/cascading-reindexing"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Querying",
+            "pages": [
+              "querying/overview",
+              {
+                "group": "Druid SQL",
+                "pages": [
+                  "querying/sql",
+                  "querying/sql-functions",
+                  "querying/tips-good-queries",
+                  "querying/query-from-deep-storage",
+                  "querying/sql-data-types",
+                  "querying/sql-operators",
+                  "querying/sql-scalar",
+                  "querying/sql-aggregations",
+                  "querying/sql-window-functions",
+                  "querying/sql-array-functions",
+                  "querying/sql-multivalue-string-functions",
+                  "querying/sql-json-functions",
+                  "querying/sql-query-context",
+                  "querying/sql-metadata-tables",
+                  "querying/sql-translation",
+                  "querying/sql-jdbc",
+                  "querying/sql-jdbc-avatica"
+                ]
+              },
+              "querying/querying",
+              "querying/query-processing",
+              "querying/projections",
+              "querying/query-execution",
+              "querying/dart",
+              "querying/troubleshooting",
+              {
+                "group": "Concepts",
+                "pages": [
+                  "querying/datasource",
+                  "querying/joins",
+                  {
+                    "group": "Lookups",
+                    "pages": [
+                      "querying/lookups",
+                      "querying/lookups-cached-global",
+                      "querying/kafka-extraction-namespace"
+                    ]
+                  },
+                  "querying/multi-value-dimensions",
+                  "querying/arrays",
+                  "querying/nested-columns",
+                  "querying/multitenancy",
+                  "querying/caching",
+                  "querying/using-caching",
+                  "querying/query-context",
+                  "querying/query-context-reference",
+                  "querying/vectorization"
+                ]
+              },
+              {
+                "group": "Native query types",
+                "pages": [
+                  "querying/timeseriesquery",
+                  "querying/topnquery",
+                  "querying/groupbyquery",
+                  "querying/scan-query",
+                  "querying/searchquery",
+                  "querying/timeboundaryquery",
+                  "querying/segmentmetadataquery",
+                  "querying/datasourcemetadataquery"
+                ]
+              },
+              {
+                "group": "Native query components",
+                "pages": [
+                  "querying/filters",
+                  "querying/granularities",
+                  "querying/dimensionspecs",
+                  "querying/aggregations",
+                  "querying/post-aggregations",
+                  "querying/math-expr",
+                  "querying/having",
+                  "querying/limitspec",
+                  "querying/topnmetricspec",
+                  "querying/sorting-orders",
+                  "querying/virtual-columns",
+                  "querying/geo"
+                ]
+              },
+              "querying/hll-old",
+              "querying/select-query"
+            ]
+          },
+          {
+            "group": "Operations",
+            "pages": [
+              "operations/overview",
+              "api-reference/automatic-compaction-api",
+              "operations/web-console",
+              "operations/java",
+              "operations/durable-storage",
+              {
+                "group": "Security",
+                "pages": [
+                  "operations/security-overview",
+                  "operations/security-user-auth",
+                  "operations/auth-ldap",
+                  "operations/password-provider",
+                  "operations/dynamic-config-provider",
+                  "operations/tls-support"
+                ]
+              },
+              {
+                "group": "Performance tuning",
+                "pages": [
+                  "operations/basic-cluster-tuning",
+                  "operations/segment-optimization",
+                  "operations/mixed-workloads",
+                  "operations/http-compression",
+                  "operations/clean-metadata-store"
+                ]
+              },
+              {
+                "group": "Monitoring",
+                "pages": [
+                  "operations/request-logging",
+                  "operations/metrics",
+                  "operations/alerts"
+                ]
+              },
+              "operations/high-availability",
+              "operations/rolling-updates",
+              "operations/rule-configuration",
+              "operations/migrate-from-firehose-ingestion",
+              {
+                "group": "Misc",
+                "pages": [
+                  "operations/dump-segment",
+                  "operations/reset-cluster",
+                  "operations/insert-segment-to-db",
+                  "operations/pull-deps",
+                  "operations/deep-storage-migration",
+                  "operations/export-metadata",
+                  "operations/metadata-migration"
+                ]
+              },
+              "operations/auth",
+              "operations/kubernetes"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/overview",
+              "configuration/index",
+              "configuration/extensions",
+              "configuration/logging",
+              "configuration/human-readable-byte",
+              "configuration/human-readable-duration"
+            ]
+          },
+          {
+            "group": "Core extensions",
+            "expanded": false,
+            "pages": [
+              "development/extensions-core/approximate-histograms",
+              "development/extensions-core/avro",
+              "development/extensions-core/azure",
+              "development/extensions-core/bloom-filter",
+              "development/extensions-core/catalog",
+              "development/extensions-core/datasketches-extension",
+              "development/extensions-core/datasketches-hll",
+              "development/extensions-core/datasketches-kll",
+              "development/extensions-core/datasketches-quantiles",
+              "development/extensions-core/datasketches-theta",
+              "development/extensions-core/datasketches-tuple",
+              "development/extensions-core/druid-aws-rds",
+              "development/extensions-core/druid-basic-security",
+              "development/extensions-core/druid-kerberos",
+              "development/extensions-core/druid-lookups",
+              "development/extensions-core/druid-pac4j",
+              "development/extensions-core/examples",
+              "development/extensions-core/google",
+              "development/extensions-core/hdfs",
+              "development/extensions-core/k8s-jobs",
+              "development/extensions-core/kubernetes",
+              "development/extensions-core/mysql",
+              "development/extensions-core/orc",
+              "development/extensions-core/parquet",
+              "development/extensions-core/postgresql",
+              "development/extensions-core/protobuf",
+              "development/extensions-core/s3",
+              "development/extensions-core/simple-client-sslcontext",
+              "development/extensions-core/stats",
+              "development/extensions-core/test-stats"
+            ]
+          },
+          {
+            "group": "Community extensions",
+            "expanded": false,
+            "pages": [
+              "development/extensions-contrib/aliyun-oss-extensions",
+              "development/extensions-contrib/ambari-metrics-emitter",
+              "development/extensions-contrib/cassandra",
+              "development/extensions-contrib/cloudfiles",
+              "development/extensions-contrib/compressed-big-decimal",
+              "development/extensions-contrib/consul",
+              "development/extensions-contrib/ddsketch-quantiles",
+              "development/extensions-contrib/delta-lake",
+              "development/extensions-contrib/distinctcount",
+              "development/extensions-contrib/druid-exact-count-bitmap",
+              "development/extensions-contrib/druid-opa-authorizer",
+              "development/extensions-contrib/druid-ranger-security",
+              "development/extensions-contrib/gce-extensions",
+              "development/extensions-contrib/graphite",
+              "development/extensions-contrib/iceberg",
+              "development/extensions-contrib/influx",
+              "development/extensions-contrib/influxdb-emitter",
+              "development/extensions-contrib/kafka-emitter",
+              "development/extensions-contrib/momentsketch-quantiles",
+              "development/extensions-contrib/moving-average-query",
+              "development/extensions-contrib/openlineage-emitter",
+              "development/extensions-contrib/opentsdb-emitter",
+              "development/extensions-contrib/prometheus",
+              "development/extensions-contrib/rabbit-stream-ingestion",
+              "development/extensions-contrib/redis-cache",
+              "development/extensions-contrib/spectator-histogram",
+              "development/extensions-contrib/sqlserver",
+              "development/extensions-contrib/statsd",
+              "development/extensions-contrib/tdigestsketch-quantiles",
+              "development/extensions-contrib/thrift",
+              "development/extensions-contrib/time-min-max",
+              "development/extensions-contrib/tsfile"
+            ]
+          },
+          {
+            "group": "Development",
+            "expanded": false,
+            "pages": [
+              "development/overview",
+              "development/modules",
+              "development/javascript",
+              "development/build",
+              "development/versioning",
+              "development/docs-contribute",
+              "development/experimental"
+            ]
+          },
+          {
+            "group": "Additional topics",
+            "expanded": false,
+            "pages": [
+              "misc/papers-and-talks"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "API reference",
+            "pages": [
+              "api-reference/overview",
+              "api-reference/api-reference",
+              {
+                "group": "HTTP API guides",
+                "pages": [
+                  "api-reference/sql-api",
+                  "api-reference/sql-ingestion-api",
+                  "api-reference/json-querying-api",
+                  "api-reference/tasks-api",
+                  "api-reference/supervisor-api",
+                  "api-reference/retention-rules-api",
+                  "api-reference/data-management-api",
+                  "api-reference/automatic-compaction-api",
+                  "api-reference/lookups-api",
+                  "api-reference/service-status-api",
+                  "api-reference/dynamic-configuration-api",
+                  "api-reference/legacy-metadata-api"
+                ]
+              },
+              {
+                "group": "HTTP API playground",
+                "openapi": "openapi/druid-api.json",
+                "pages": [
+                  {
+                    "group": "Druid SQL",
+                    "expanded": false,
+                    "pages": [
+                      "POST /druid/v2/sql",
+                      "DELETE /druid/v2/sql/{sqlQueryId}",
+                      "POST /druid/v2/sql/statements",
+                      "GET /druid/v2/sql/statements/{queryId}",
+                      "DELETE /druid/v2/sql/statements/{queryId}",
+                      "GET /druid/v2/sql/statements/{queryId}/results"
+                    ]
+                  },
+                  {
+                    "group": "SQL-based ingestion",
+                    "expanded": false,
+                    "pages": [
+                      "POST /druid/v2/sql/task"
+                    ]
+                  },
+                  {
+                    "group": "JSON querying",
+                    "expanded": false,
+                    "pages": [
+                      "POST /druid/v2",
+                      "POST /druid/v2/candidates"
+                    ]
+                  },
+                  {
+                    "group": "Tasks",
+                    "expanded": false,
+                    "pages": [
+                      "GET /druid/indexer/v1/task/{taskId}/status",
+                      "GET /druid/indexer/v1/task/{taskId}/reports",
+                      "POST /druid/indexer/v1/task/{taskId}/shutdown",
+                      "GET /druid/indexer/v1/tasks",
+                      "GET /druid/indexer/v1/completeTasks",
+                      "GET /druid/indexer/v1/runningTasks",
+                      "GET /druid/indexer/v1/waitingTasks",
+                      "GET /druid/indexer/v1/pendingTasks",
+                      "GET /druid/indexer/v1/task/{taskId}",
+                      "GET /druid/indexer/v1/task/{taskId}/segments",
+                      "GET /druid/indexer/v1/task/{taskId}/log",
+                      "POST /druid/indexer/v1/task",
+                      "POST /druid/indexer/v1/datasources/{datasource}/shutdownAllTasks",
+                      "POST /druid/indexer/v1/taskStatus",
+                      "DELETE /druid/indexer/v1/pendingSegments/{datasource}"
+                    ]
+                  },
+                  {
+                    "group": "Supervisors",
+                    "expanded": false,
+                    "pages": [
+                      "GET /druid/indexer/v1/supervisor",
+                      "POST /druid/indexer/v1/supervisor",
+                      "GET /druid/indexer/v1/supervisor?full",
+                      "GET /druid/indexer/v1/supervisor?state=true",
+                      "GET /druid/indexer/v1/supervisor/{supervisorId}",
+                      "GET /druid/indexer/v1/supervisor/{supervisorId}/status",
+                      "GET /druid/indexer/v1/supervisor/{supervisorId}/health",
+                      "GET /druid/indexer/v1/supervisor/{supervisorId}/stats",
+                      "GET /druid/indexer/v1/supervisor/history",
+                      "GET /druid/indexer/v1/supervisor/{supervisorId}/history",
+                      "POST /druid/indexer/v1/supervisor/{supervisorId}/suspend",
+                      "POST /druid/indexer/v1/supervisor/suspendAll",
+                      "POST /druid/indexer/v1/supervisor/{supervisorId}/resume",
+                      "POST /druid/indexer/v1/supervisor/resumeAll",
+                      "POST /druid/indexer/v1/supervisor/{supervisorId}/reset",
+                      "POST /druid/indexer/v1/supervisor/{supervisorId}/resetOffsets",
+                      "POST /druid/indexer/v1/supervisor/{supervisorId}/resetToLatestAndBackfill",
+                      "POST /druid/indexer/v1/supervisor/{supervisorId}/terminate",
+                      "POST /druid/indexer/v1/supervisor/terminateAll",
+                      "POST /druid/indexer/v1/supervisor/{supervisorId}/taskGroups/handoff",
+                      "POST /druid/indexer/v1/supervisor/{supervisorId}/shutdown"
+                    ]
+                  },
+                  {
+                    "group": "Retention rules",
+                    "expanded": false,
+                    "pages": [
+                      "POST /druid/coordinator/v1/rules/{dataSource}",
+                      "GET /druid/coordinator/v1/rules/{dataSource}",
+                      "POST /druid/coordinator/v1/rules/_default",
+                      "GET /druid/coordinator/v1/rules",
+                      "GET /druid/coordinator/v1/rules/history"
+                    ]
+                  },
+                  {
+                    "group": "Data management",
+                    "expanded": false,
+                    "pages": [
+                      "DELETE /druid/indexer/v1/datasources/{datasource}/segments/{segmentId}",
+                      "POST /druid/indexer/v1/datasources/{datasource}/segments/{segmentId}",
+                      "POST /druid/indexer/v1/datasources/{datasource}/markUnused",
+                      "POST /druid/indexer/v1/datasources/{datasource}/markUsed",
+                      "DELETE /druid/indexer/v1/datasources/{datasource}",
+                      "POST /druid/indexer/v1/datasources/{datasource}",
+                      "DELETE /druid/coordinator/v1/datasources/{datasource}/intervals/{interval}"
+                    ]
+                  },
+                  {
+                    "group": "Automatic compaction",
+                    "expanded": false,
+                    "pages": [
+                      "POST /druid/coordinator/v1/config/compaction",
+                      "GET /druid/coordinator/v1/config/compaction",
+                      "DELETE /druid/coordinator/v1/config/compaction/{dataSource}",
+                      "GET /druid/coordinator/v1/config/compaction/{dataSource}",
+                      "POST /druid/coordinator/v1/config/compaction/taskslots",
+                      "GET /druid/coordinator/v1/config/compaction/{dataSource}/history",
+                      "GET /druid/coordinator/v1/compaction/progress?dataSource={dataSource}",
+                      "GET /druid/coordinator/v1/compaction/status",
+                      "POST /druid/indexer/v1/compaction/config/cluster",
+                      "GET /druid/indexer/v1/compaction/config/cluster",
+                      "GET /druid/indexer/v1/compaction/config/datasources",
+                      "GET /druid/indexer/v1/compaction/config/datasources/{dataSource}",
+                      "DELETE /druid/indexer/v1/compaction/config/datasources/{dataSource}",
+                      "POST /druid/indexer/v1/compaction/config/datasources/wikipedia_hour",
+                      "GET /druid/indexer/v1/compaction/status/datasources",
+                      "GET /druid/indexer/v1/compaction/status/datasources/{dataSource}"
+                    ]
+                  },
+                  {
+                    "group": "Lookups",
+                    "expanded": false,
+                    "pages": [
+                      "GET /druid/coordinator/v1/lookups/status",
+                      "GET /druid/coordinator/v1/lookups/status/{tier}",
+                      "GET /druid/coordinator/v1/lookups/status/{tier}/{lookup}",
+                      "GET /druid/coordinator/v1/lookups/nodeStatus",
+                      "GET /druid/coordinator/v1/lookups/nodeStatus/{tier}",
+                      "GET /druid/coordinator/v1/lookups/nodeStatus/{tier}/{host:port}"
+                    ]
+                  },
+                  {
+                    "group": "Service status",
+                    "expanded": false,
+                    "pages": [
+                      "GET /status",
+                      "GET /status/health",
+                      "GET /status/properties",
+                      "GET /status/selfDiscovered/status",
+                      "GET /status/selfDiscovered",
+                      "GET /druid/coordinator/v1/leader",
+                      "GET /druid/coordinator/v1/isLeader",
+                      "GET /druid/coordinator/v1/config/cloneStatus",
+                      "GET /druid/coordinator/v1/replication/status",
+                      "GET /druid/coordinator/v1/config/syncedBrokers",
+                      "GET /druid/indexer/v1/leader",
+                      "GET /druid/indexer/v1/isLeader",
+                      "GET /druid/worker/v1/enabled",
+                      "GET /druid/worker/v1/tasks",
+                      "GET /druid/worker/v1/task/{taskId}/log",
+                      "POST /druid/worker/v1/task/{taskId}/shutdown",
+                      "POST /druid/worker/v1/disable",
+                      "POST /druid/worker/v1/enable",
+                      "GET /druid/historical/v1/loadstatus",
+                      "GET /druid/historical/v1/readiness",
+                      "GET /druid/broker/v1/loadstatus",
+                      "GET /druid/broker/v1/readiness"
+                    ]
+                  },
+                  {
+                    "group": "Dynamic configuration",
+                    "expanded": false,
+                    "pages": [
+                      "GET /druid/coordinator/v1/config",
+                      "POST /druid/coordinator/v1/config",
+                      "GET /druid/coordinator/v1/config/history",
+                      "GET /druid/coordinator/v1/broker/config",
+                      "POST /druid/coordinator/v1/broker/config",
+                      "GET /druid/coordinator/v1/broker/config/history",
+                      "GET /druid/indexer/v1/worker",
+                      "POST /druid/indexer/v1/worker",
+                      "GET /druid/indexer/v1/worker/history",
+                      "GET /druid/indexer/v1/workers",
+                      "GET /druid/indexer/v1/scaling"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "groups": [
+          {
+            "group": "Release info",
+            "pages": [
+              "release-info/overview",
+              "release-info/release-notes",
+              "release-info/upgrade-notes",
+              {
+                "group": "Migration guides",
+                "pages": [
+                  "release-info/migration-guide",
+                  "release-info/migr-mvd-array",
+                  "release-info/migr-front-coded-dict",
+                  "release-info/migr-subquery-limit",
+                  "release-info/migr-ansi-sql-null"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/apache/druid",
+      "slack": "https://druid.apache.org/community/join-slack",
+      "x": "https://x.com/druidio",
+      "youtube": "https://www.youtube.com/@ApacheDruid"
+    },
+    "links": [
+      {
+        "header": "Documentation",
+        "items": [
+          {
+            "label": "Local quickstart",
+            "href": "/tutorials/index"
+          },
+          {
+            "label": "Architecture",
+            "href": "/design/architecture"
+          },
+          {
+            "label": "Ingestion overview",
+            "href": "/ingestion/index"
+          },
+          {
+            "label": "Web console",
+            "href": "/operations/web-console"
+          }
+        ]
+      },
+      {
+        "header": "Querying & APIs",
+        "items": [
+          {
+            "label": "Druid SQL",
+            "href": "/querying/sql"
+          },
+          {
+            "label": "API reference",
+            "href": "/api-reference/api-reference"
+          },
+          {
+            "label": "SQL HTTP API",
+            "href": "/api-reference/sql-api"
+          },
+          {
+            "label": "Release 39.0 notes",
+            "href": "/release-info/release-notes"
+          }
+        ]
+      },
+      {
+        "header": "Apache Druid",
+        "items": [
+          {
+            "label": "Downloads",
+            "href": "https://druid.apache.org/downloads/"
+          },
+          {
+            "label": "GitHub repository",
+            "href": "https://github.com/apache/druid"
+          },
+          {
+            "label": "Community Slack",
+            "href": "https://druid.apache.org/community/join-slack"
+          },
+          {
+            "label": "Powered by Druid",
+            "href": "https://druid.apache.org/druid-powered"
+          }
+        ]
+      }
+    ]
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "assistant",
+      "chatgpt",
+      "claude",
+      "cursor",
+      "vscode",
+      "mcp"
+    ]
+  },
+  "seo": {
+    "metatags": {
+      "robots": "noindex"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/docs/latest/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.13.0-incubating/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.14.0-incubating/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.14.1-incubating/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.14.2-incubating/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.15.0-incubating/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.15.1-incubating/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.16.0-incubating/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.16.1-incubating/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.17.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.17.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.18.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.18.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.19.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.20.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.20.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.20.2/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.21.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.21.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.22.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.22.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/0.23.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/24.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/24.0.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/24.0.2/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/25.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/26.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/27.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/28.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/28.0.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/29.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/29.0.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/30.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/30.0.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/31.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/31.0.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/32.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/32.0.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/33.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/34.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/35.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/35.0.1/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/36.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/37.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/38.0.0/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/docs/39.0.0/:path*",
+      "destination": "/:path*"
+    }
+  ],
+  "api": {
+    "mdx": {
+      "server": "http://localhost:8888"
+    }
+  },
+  "search": {
+    "prompt": "Search the docs"
+  }
+}

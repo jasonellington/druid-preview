@@ -1,0 +1,30 @@
+---
+title: Indexing Service
+---
+
+The Apache® Druid indexing service is a highly-available, distributed service that runs indexing related tasks.
+
+Indexing [tasks](/ingestion/tasks) are responsible for creating and [killing](/ingestion/tasks#kill) Druid [segments](/design/segments).
+
+The indexing service is composed of three main components: [Peons](/design/peons) that can run a single task, [Middle Managers](/design/middlemanager) that manage Peons, and an [Overlord](/design/overlord) that manages task distribution to Middle Managers.
+Overlords and Middle Managers may run on the same process or across multiple processes, while Middle Managers and Peons always run on the same process.
+
+Tasks are managed using API endpoints on the Overlord service. Please see [Tasks API](/api-reference/tasks-api) for more information.
+
+<Frame>![Indexing Service](/images/druid-assets/indexing_service.png "Indexing Service")</Frame>
+
+## Overlord
+
+See [Overlord](/design/overlord).
+
+## Middle Managers
+
+See [Middle Manager](/design/middlemanager).
+
+## Peons
+
+See [Peon](/design/peons).
+
+## Tasks
+
+See [Tasks](/ingestion/tasks).

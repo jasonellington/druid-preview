@@ -1,0 +1,438 @@
+---
+title: "Apache Druid documentation"
+sidebarTitle: "Home"
+description: "Learn how to ingest, query, and operate Apache Druid, the real-time analytics database for sub-second queries on streaming and batch data."
+mode: "custom"
+---
+
+<div className="dx-home">
+
+<section className="dx-hero">
+  <div className="dx-wrap">
+    <div className="dx-hero-grid">
+      <div className="dx-hero-main">
+        <a href="/release-info/release-notes" className="dx-eyebrow">
+          <span className="dx-eyebrow-tag">New</span>
+          <span>Apache Druid 39.0 adds Catalog DDL and a native JDBC driver</span>
+          <span className="dx-eyebrow-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <h1 className="dx-title">Sub-second queries on streaming and batch data.</h1>
+      </div>
+
+      <div className="dx-hero-side">
+        <p className="dx-lead">Apache Druid is a real-time analytics database built for high concurrency at any scale. Learn to ingest events, query them with Druid SQL, and run Druid in production.</p>
+
+        <div className="dx-actions">
+          <a href="/tutorials/index" className="dx-btn dx-btn-primary">Start the quickstart</a>
+          <a href="/api-reference/overview" className="dx-btn dx-btn-secondary">API reference</a>
+        </div>
+      </div>
+    </div>
+
+    <div className="dx-viz" role="img" aria-label="Diagram: event streams flow into time-partitioned segments, and a SQL query scans a time range and returns results.">
+      <div className="dx-viz-canvas">
+<svg className="dx-viz-svg" viewBox="0 0 1180 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g className="dx-rails">
+<path d="M0 40.0 C198.0 40.0 223.2 79.0 360 79.0" />
+<path d="M0 62.9 C198.0 62.9 223.2 85.0 360 85.0" />
+<path d="M0 85.7 C198.0 85.7 223.2 91.0 360 91.0" />
+<path d="M0 108.6 C198.0 108.6 223.2 129.0 360 129.0" />
+<path d="M0 131.4 C198.0 131.4 223.2 135.0 360 135.0" />
+<path d="M0 154.3 C198.0 154.3 223.2 141.0 360 141.0" />
+<path d="M0 177.1 C198.0 177.1 223.2 179.0 360 179.0" />
+<path d="M0 200.0 C198.0 200.0 223.2 185.0 360 185.0" />
+<path d="M0 222.9 C198.0 222.9 223.2 191.0 360 191.0" />
+<path d="M0 245.7 C198.0 245.7 223.2 229.0 360 229.0" />
+<path d="M0 268.6 C198.0 268.6 223.2 235.0 360 235.0" />
+<path d="M0 291.4 C198.0 291.4 223.2 241.0 360 241.0" />
+<path d="M0 314.3 C198.0 314.3 223.2 279.0 360 279.0" />
+<path d="M0 337.1 C198.0 337.1 223.2 285.0 360 285.0" />
+<path d="M0 360.0 C198.0 360.0 223.2 291.0 360 291.0" />
+</g>
+<g className="dx-flows">
+<path className="dx-flow dx-f0" d="M0 40.0 C198.0 40.0 223.2 79.0 360 79.0" pathLength="100" />
+<path className="dx-flow dx-f1" d="M0 62.9 C198.0 62.9 223.2 85.0 360 85.0" pathLength="100" />
+<path className="dx-flow dx-f2" d="M0 85.7 C198.0 85.7 223.2 91.0 360 91.0" pathLength="100" />
+<path className="dx-flow dx-f3" d="M0 108.6 C198.0 108.6 223.2 129.0 360 129.0" pathLength="100" />
+<path className="dx-flow dx-f4" d="M0 131.4 C198.0 131.4 223.2 135.0 360 135.0" pathLength="100" />
+<path className="dx-flow dx-f0" d="M0 154.3 C198.0 154.3 223.2 141.0 360 141.0" pathLength="100" />
+<path className="dx-flow dx-f1" d="M0 177.1 C198.0 177.1 223.2 179.0 360 179.0" pathLength="100" />
+<path className="dx-flow dx-f2" d="M0 200.0 C198.0 200.0 223.2 185.0 360 185.0" pathLength="100" />
+<path className="dx-flow dx-f3" d="M0 222.9 C198.0 222.9 223.2 191.0 360 191.0" pathLength="100" />
+<path className="dx-flow dx-f4" d="M0 245.7 C198.0 245.7 223.2 229.0 360 229.0" pathLength="100" />
+<path className="dx-flow dx-f0" d="M0 268.6 C198.0 268.6 223.2 235.0 360 235.0" pathLength="100" />
+<path className="dx-flow dx-f1" d="M0 291.4 C198.0 291.4 223.2 241.0 360 241.0" pathLength="100" />
+<path className="dx-flow dx-f2" d="M0 314.3 C198.0 314.3 223.2 279.0 360 279.0" pathLength="100" />
+<path className="dx-flow dx-f3" d="M0 337.1 C198.0 337.1 223.2 285.0 360 285.0" pathLength="100" />
+<path className="dx-flow dx-f4" d="M0 360.0 C198.0 360.0 223.2 291.0 360 291.0" pathLength="100" />
+</g>
+<g className="dx-cells">
+<rect className="dx-cell dx-c0" x="372" y="64" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="372" y="114" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2" x="372" y="164" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c1" x="372" y="214" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c0" x="372" y="264" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="426" y="64" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="426" y="114" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="426" y="164" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="426" y="214" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="426" y="264" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2" x="480" y="64" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="480" y="114" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c0" x="480" y="164" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c0" x="480" y="214" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c1" x="480" y="264" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c1" x="534" y="64" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="534" y="114" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c0" x="534" y="164" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2" x="534" y="214" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="534" y="264" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c0" x="588" y="64" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="588" y="114" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c1" x="588" y="164" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3" x="588" y="214" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c1" x="588" y="264" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3 dx-hit dx-h0" x="642" y="64" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2 dx-hit dx-h1" x="642" y="114" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c1 dx-hit dx-h2" x="642" y="164" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c0 dx-hit dx-h3" x="642" y="214" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3 dx-hit dx-h4" x="642" y="264" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2 dx-hit dx-h5" x="696" y="64" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2 dx-hit dx-h6" x="696" y="114" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2 dx-hit dx-h7" x="696" y="164" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2 dx-hit dx-h8" x="696" y="214" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2 dx-hit dx-h9" x="696" y="264" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c1 dx-live dx-l0" x="750" y="64" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c2 dx-live dx-l1" x="750" y="114" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3 dx-live dx-l2" x="750" y="164" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c3 dx-live dx-l3" x="750" y="214" width="46" height="42" rx="7" />
+<rect className="dx-cell dx-c0 dx-live dx-l4" x="750" y="264" width="46" height="42" rx="7" />
+</g>
+<rect className="dx-band" x="636" y="54" width="166" height="262" rx="11" />
+<path className="dx-axis" d="M372 332 H796" />
+<path className="dx-tick" d="M395.0 329 V335" />
+<path className="dx-tick" d="M449.0 329 V335" />
+<path className="dx-tick" d="M503.0 329 V335" />
+<path className="dx-tick" d="M557.0 329 V335" />
+<path className="dx-tick" d="M611.0 329 V335" />
+<path className="dx-tick" d="M665.0 329 V335" />
+<path className="dx-tick" d="M719.0 329 V335" />
+<path className="dx-tick" d="M773.0 329 V335" />
+<path className="dx-gather dx-g0" d="M802 85.0 C852 85.0 808 200.0 868 200.0" pathLength="100" />
+<path className="dx-gather dx-g1" d="M802 185.0 C852 185.0 808 200.0 868 200.0" pathLength="100" />
+<path className="dx-gather dx-g2" d="M802 285.0 C852 285.0 808 200.0 868 200.0" pathLength="100" />
+</svg>
+
+
+        <div className="dx-viz-labels" aria-hidden="true">
+          <span className="dx-vl dx-vl-kafka">Kafka</span>
+          <span className="dx-vl dx-vl-kinesis">Kinesis</span>
+          <span className="dx-vl dx-vl-files">Files</span>
+          <span className="dx-vl dx-vl-seg">Segments, partitioned by time</span>
+          <span className="dx-vl dx-vl-live"><i className="dx-live-dot" />Real-time</span>
+          <span className="dx-vl dx-vl-time">__time</span>
+          <span className="dx-vl dx-vl-now">now</span>
+        </div>
+
+        <div className="dx-result">
+          <div className="dx-result-head">
+            <span className="dx-dot" aria-hidden="true" />
+            <span>Druid SQL</span>
+            <span className="dx-result-meta">wikipedia</span>
+          </div>
+          <pre className="dx-result-sql"><span className="dx-k">SELECT</span> page, <span className="dx-k">COUNT</span>(*) <span className="dx-k">AS</span> Edits{"\n"}<span className="dx-k">FROM</span> wikipedia{"\n"}<span className="dx-k">GROUP BY</span> page{"\n"}<span className="dx-k">ORDER BY</span> Edits <span className="dx-k">DESC</span></pre>
+          <ol className="dx-rows">
+            <li><span className="dx-row-k">Copa América Centenario</span><span className="dx-row-v">29</span><i className="dx-bar dx-b0" /></li>
+            <li><span className="dx-row-k">User:Cyde/List of candidates for speedy deletion/Subpage</span><span className="dx-row-v">16</span><i className="dx-bar dx-b1" /></li>
+            <li><span className="dx-row-k">Wikipedia:Administrators' noticeboard/Incidents</span><span className="dx-row-v">16</span><i className="dx-bar dx-b2" /></li>
+            <li><span className="dx-row-k">2016 Wimbledon Championships – Men's Singles</span><span className="dx-row-v">15</span><i className="dx-bar dx-b3" /></li>
+          </ol>
+          <a href="/tutorials/tutorial-query" className="dx-result-foot"><span>Results from the query tutorial</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div className="dx-stages">
+        <a href="/ingestion/index" className="dx-stage">
+          <span className="dx-stage-n">01</span>
+          <span className="dx-stage-t">Ingest</span>
+          <span className="dx-stage-d">Stream from Apache Kafka and Amazon Kinesis, or batch-load files with SQL.</span>
+        </a>
+        <a href="/design/storage" className="dx-stage">
+          <span className="dx-stage-n">02</span>
+          <span className="dx-stage-t">Store</span>
+          <span className="dx-stage-d">Data is partitioned by time into columnar segments, kept in deep storage.</span>
+        </a>
+        <a href="/querying/sql" className="dx-stage">
+          <span className="dx-stage-n">03</span>
+          <span className="dx-stage-t">Query</span>
+          <span className="dx-stage-d">Druid SQL scans only the segments a query needs, in parallel.</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section className="dx-section">
+  <div className="dx-wrap dx-split">
+    <div className="dx-split-copy">
+      <p className="dx-kicker">Quickstart</p>
+      <h2 className="dx-h2">From download to your first query</h2>
+      <p className="dx-p">Start a single-machine cluster, load the Wikipedia sample data, and query it from the web console, the HTTP API, or JDBC.</p>
+
+      <ol className="dx-steps">
+        <li><a href="/tutorials/index#install-druid"><span className="dx-step-n">1</span><span>Install Druid</span></a></li>
+        <li><a href="/tutorials/index#start-up-druid-services"><span className="dx-step-n">2</span><span>Start up Druid services</span></a></li>
+        <li><a href="/tutorials/index#load-data"><span className="dx-step-n">3</span><span>Load data</span></a></li>
+        <li><a href="/tutorials/index#query-data"><span className="dx-step-n">4</span><span>Query data</span></a></li>
+      </ol>
+
+      <a href="/tutorials/index" className="dx-link">Open the local quickstart <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div className="dx-split-code">
+      <CodeGroup>
+        ```bash Terminal
+        tar -xzf apache-druid-39.0.0-bin.tar.gz
+        cd apache-druid-39.0.0
+        ./bin/start-druid
+        ```
+
+        ```sql Druid SQL
+        SELECT page, COUNT(*) AS Edits
+        FROM wikipedia
+        WHERE TIME_IN_INTERVAL("__time", '2016-06-27/2016-06-28')
+        GROUP BY page
+        ORDER BY Edits DESC
+        LIMIT 10
+        ```
+
+        ```bash cURL
+        curl -X 'POST' -H 'Content-Type:application/json' \
+          -d @quickstart/tutorial/wikipedia-top-pages-sql.json \
+          http://localhost:8888/druid/v2/sql
+        ```
+
+        ```java JDBC
+        final String url = "jdbc:druid:http://localhost:8888/druid/v2/sql/";
+
+        try (
+            Connection connection = DriverManager.getConnection(url);
+            Statement statement = connection.createStatement();
+            ResultSet resultSet = statement.executeQuery(
+                "SELECT page, COUNT(*) AS edits FROM wikipedia GROUP BY 1 ORDER BY 2 DESC LIMIT 10")
+        ) {
+          while (resultSet.next()) {
+            System.out.println(resultSet.getString("page") + ": " + resultSet.getLong("edits"));
+          }
+        }
+        ```
+      </CodeGroup>
+    </div>
+  </div>
+</section>
+
+<section className="dx-section">
+  <div className="dx-wrap">
+    <div className="dx-section-head">
+      <div>
+        <p className="dx-kicker">Documentation</p>
+        <h2 className="dx-h2">Explore by topic</h2>
+      </div>
+      <a href="/tutorials/overview" className="dx-link">Browse all docs <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div className="dx-dir">
+      <div className="dx-dir-item">
+        <a href="/tutorials/overview" className="dx-dir-head"><Icon icon="rocket" size={15} /><span>Getting started</span><span className="dx-count">28</span></a>
+        <ul>
+          <li><a href="/tutorials/index">Local quickstart</a></li>
+          <li><a href="/tutorials/docker">Run with Docker</a></li>
+          <li><a href="/tutorials/cluster">Clustered deployment</a></li>
+          <li><a href="/tutorials/tutorial-kafka">Load from Apache Kafka</a></li>
+        </ul>
+      </div>
+      <div className="dx-dir-item">
+        <a href="/design/overview" className="dx-dir-head"><Icon icon="sitemap" size={15} /><span>Design</span><span className="dx-count">16</span></a>
+        <ul>
+          <li><a href="/design/architecture">Architecture</a></li>
+          <li><a href="/design/segments">Segments</a></li>
+          <li><a href="/design/storage">Storage</a></li>
+          <li><a href="/design/deep-storage">Deep storage</a></li>
+        </ul>
+      </div>
+      <div className="dx-dir-item">
+        <a href="/ingestion/overview" className="dx-dir-head"><Icon icon="arrow-right-to-bracket" size={15} /><span>Ingestion</span><span className="dx-count">28</span></a>
+        <ul>
+          <li><a href="/ingestion/kafka-ingestion">Apache Kafka</a></li>
+          <li><a href="/ingestion/kinesis-ingestion">Amazon Kinesis</a></li>
+          <li><a href="/multi-stage-query/index">SQL-based ingestion</a></li>
+          <li><a href="/ingestion/rollup">Rollup</a></li>
+        </ul>
+      </div>
+      <div className="dx-dir-item">
+        <a href="/querying/overview" className="dx-dir-head"><Icon icon="magnifying-glass" size={15} /><span>Querying</span><span className="dx-count">60</span></a>
+        <ul>
+          <li><a href="/querying/sql">Druid SQL</a></li>
+          <li><a href="/querying/sql-functions">SQL functions</a></li>
+          <li><a href="/querying/joins">Joins</a></li>
+          <li><a href="/querying/query-from-deep-storage">Query from deep storage</a></li>
+        </ul>
+      </div>
+      <div className="dx-dir-item">
+        <a href="/data-management/index" className="dx-dir-head"><Icon icon="layer-group" size={15} /><span>Data management</span><span className="dx-count">8</span></a>
+        <ul>
+          <li><a href="/data-management/update">Update data</a></li>
+          <li><a href="/data-management/delete">Delete data</a></li>
+          <li><a href="/data-management/compaction">Compaction</a></li>
+          <li><a href="/data-management/schema-changes">Schema changes</a></li>
+        </ul>
+      </div>
+      <div className="dx-dir-item">
+        <a href="/api-reference/overview" className="dx-dir-head"><Icon icon="code" size={15} /><span>API reference</span><span className="dx-count">112 endpoints</span></a>
+        <ul>
+          <li><a href="/api-reference/sql-api">Druid SQL API</a></li>
+          <li><a href="/api-reference/tasks-api">Tasks API</a></li>
+          <li><a href="/api-reference/supervisor-api">Supervisor API</a></li>
+          <li><a href="/querying/sql-jdbc">JDBC driver</a></li>
+        </ul>
+      </div>
+      <div className="dx-dir-item">
+        <a href="/operations/overview" className="dx-dir-head"><Icon icon="server" size={15} /><span>Operations</span><span className="dx-count">32</span></a>
+        <ul>
+          <li><a href="/operations/security-overview">Security</a></li>
+          <li><a href="/operations/basic-cluster-tuning">Cluster tuning</a></li>
+          <li><a href="/operations/metrics">Metrics</a></li>
+          <li><a href="/operations/kubernetes">Kubernetes</a></li>
+        </ul>
+      </div>
+      <div className="dx-dir-item">
+        <a href="/configuration/extensions" className="dx-dir-head"><Icon icon="puzzle-piece" size={15} /><span>Extensions</span><span className="dx-count">62</span></a>
+        <ul>
+          <li><a href="/development/extensions-core/s3">Amazon S3</a></li>
+          <li><a href="/development/extensions-contrib/iceberg">Apache Iceberg</a></li>
+          <li><a href="/development/extensions-contrib/prometheus">Prometheus</a></li>
+          <li><a href="/configuration/index">Configuration reference</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section className="dx-section">
+  <div className="dx-wrap">
+    <div className="dx-agents">
+      <div className="dx-agents-copy">
+        <p className="dx-kicker">AI-ready</p>
+        <h2 className="dx-h2">Built for developers and their agents</h2>
+        <p className="dx-p">Every page is available to the tools your team already uses, in a format they can read and cite.</p>
+
+        <div className="dx-ask">
+          <a href="/?assistant" data-dx-ask="" className="dx-ask-box">
+            <Icon icon="sparkles" size={14} />
+            <span className="dx-ask-ph">Ask a question about Apache Druid</span>
+            <kbd>⌘I</kbd>
+          </a>
+          <p className="dx-ask-label">Try asking</p>
+          <div className="dx-ask-prompts">
+            <a href="/?assistant=How%20do%20I%20stream%20data%20from%20Kafka%20into%20Druid%3F" data-dx-ask="How do I stream data from Kafka into Druid?">How do I stream data from Kafka into Druid?<span aria-hidden="true">→</span></a>
+            <a href="/?assistant=What%20does%20rollup%20do%20at%20ingestion%20time%3F" data-dx-ask="What does rollup do at ingestion time?">What does rollup do at ingestion time?<span aria-hidden="true">→</span></a>
+            <a href="/?assistant=How%20do%20I%20connect%20to%20Druid%20over%20JDBC%3F" data-dx-ask="How do I connect to Druid over JDBC?">How do I connect to Druid over JDBC?<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div className="dx-features">
+        <div className="dx-feature">
+          <Icon icon="sparkles" size={16} />
+          <h3>Ask the docs</h3>
+          <p>Get answers with citations from every page, without leaving the docs.</p>
+        </div>
+        <div className="dx-feature">
+          <Icon icon="plug" size={16} />
+          <h3>Connect over MCP</h3>
+          <p>Give Claude, Cursor, and VS Code direct, searchable access to these docs.</p>
+        </div>
+        <div className="dx-feature">
+          <Icon icon="file-lines" size={16} />
+          <h3>llms.txt</h3>
+          <p>A machine-readable index of every page at <a href="/llms.txt">/llms.txt</a>.</p>
+        </div>
+        <div className="dx-feature">
+          <Icon icon="clock-rotate-left" size={16} />
+          <h3>Always current</h3>
+          <p>Each page shows when it last changed, tracked from Git.</p>
+        </div>
+      </div>
+
+      <div className="dx-terminal">
+        <div className="dx-terminal-bar"><i /><i /><i /><span>Add these docs to Claude Code</span></div>
+        <pre><span className="dx-prompt">$ </span>claude mcp add --transport http druid-docs {"\\\n"}    https://apache-druid-preview.mintlify.site/mcp</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section className="dx-section">
+  <div className="dx-wrap">
+    <div className="dx-section-head">
+      <div>
+        <p className="dx-kicker">Release 39.0.0</p>
+        <h2 className="dx-h2">What's new in Apache Druid</h2>
+      </div>
+      <a href="/release-info/release-notes" className="dx-link">Read the release notes <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div className="dx-release">
+      <ul className="dx-changes">
+        <li>
+          <a href="/development/extensions-core/catalog">
+            <span className="dx-change-t">Catalog DDL statements <span className="dx-badge">Experimental</span></span>
+            <span className="dx-change-d">Declare columns, time partitioning, clustering, and projections once with <code>CREATE</code> and <code>ALTER</code>.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/ingestion/kafka-ingestion">
+            <span className="dx-change-t">Kafka header-based filtering</span>
+            <span className="dx-change-d">Drop unneeded records by message header before parsing, while offsets keep advancing.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/querying/sql-jdbc">
+            <span className="dx-change-t">Native Druid JDBC driver</span>
+            <span className="dx-change-d">Connect to <code>/druid/v2/sql/</code> with streaming results and no sticky load balancing.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/release-info/release-notes">
+            <span className="dx-change-t">Coordinator QoS filtering</span>
+            <span className="dx-change-d">Keep Coordinator health checks responsive during bursts of slow API requests.</span>
+          </a>
+        </li>
+      </ul>
+
+      <a href="/release-info/upgrade-notes" className="dx-upgrade">
+        <span className="dx-upgrade-k">Before you upgrade</span>
+        <span className="dx-upgrade-t">Java 25 is now required</span>
+        <span className="dx-upgrade-d">Support for Java 21 has been dropped. Also review the Netty 4.2 direct memory and SQL ingestion permission changes.</span>
+        <span className="dx-link">Upgrade notes <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section className="dx-section dx-section-last">
+  <div className="dx-wrap">
+    <div className="dx-community">
+      <h2 className="dx-h3">Join the Apache Druid community</h2>
+      <div className="dx-community-links">
+        <a href="https://github.com/apache/druid"><Icon icon="github" size={15} />GitHub</a>
+        <a href="https://druid.apache.org/community/join-slack"><Icon icon="slack" size={15} />Slack</a>
+        <a href="https://druid.apache.org/community/"><Icon icon="users" size={15} />Community</a>
+        <a href="https://druid.apache.org/downloads"><Icon icon="download" size={15} />Download</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>

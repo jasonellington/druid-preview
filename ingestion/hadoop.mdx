@@ -1,0 +1,13 @@
+---
+title: Hadoop-based ingestion
+sidebarTitle: Hadoop-based
+---
+
+Support for ingestion using Apache® Hadoop was removed from Apache® Druid 37.0.0. Please use
+[SQL-based ingestion](/multi-stage-query/index) or [native batch](/ingestion/native-batch) instead.
+
+The associated `materialized-view-selection` and `materialized-view-maintenance` contrib extensions were also removed
+as part of this since they only supported Hadoop based ingestion.
+
+Note that Druid still supports using [`druid-hdfs-storage`](/development/extensions-core/hdfs) as deep storage and other Hadoop ecosystem extensions and
+functionality that was not specific to ingestion using Hadoop.

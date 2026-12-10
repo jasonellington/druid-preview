@@ -1,0 +1,177 @@
+---
+title: S3-compatible
+---
+
+## S3 extension
+
+This extension allows you to do 2 things:
+
+* [Ingest data](#reading-data-from-s3) from files stored in S3.
+* Write segments to [deep storage](#deep-storage) in S3.
+
+To use this Apache® Druid extension, [include](/configuration/extensions#loading-extensions) `druid-s3-extensions` in the extensions load list.
+
+### Reading data from S3
+
+Use a native batch [Parallel task](/ingestion/native-batch) with an [S3 input source](/ingestion/input-sources#s3-input-source) to read objects directly from S3.
+
+To read objects from S3, you must supply [connection information](#configuration) in configuration.
+
+### Deep Storage
+
+S3-compatible deep storage means either Amazon S3 or a compatible service like Google Storage which exposes the same API as S3.
+
+S3 deep storage needs to be explicitly enabled by setting `druid.storage.type=s3`. **Only after setting the storage type to S3 will any of the settings below take effect.**
+
+To use S3 for Deep Storage, you must supply [connection information](#configuration) in configuration *and* set additional configuration, specific for [Deep Storage](#deep-storage-specific-configuration).
+
+#### Deep storage specific configuration
+
+|Property|Description|Default|
+|--------|-----------|-------|
+|`druid.storage.bucket`|Bucket to store in. Can also be an S3 Access Point or Multi-Region Access Point ARN. See [Access Points and Multi-Region Access Points](#access-points-and-multi-region-access-points).|Must be set.|
+|`druid.storage.baseKey`|A prefix string that will be prepended to the object names for the segments published to S3 deep storage|Must be set.|
+|`druid.storage.type`|Global deep storage provider. Must be set to `s3` to make use of this extension.|Must be set (likely `s3`).|
+|`druid.storage.disableAcl`|Boolean flag for how object permissions are handled. To use ACLs, set this property to `false`. To use Object Ownership, set it to `true`. The permission requirements for ACLs and Object Ownership are different. For more information, see [S3 permissions settings](#s3-permissions-settings).|false|
+|`druid.storage.compressionFormat`|The compression format applied to segments in S3 deep storage. Supported values are `zip` and `none` (uncompressed directory of objects). Writing segments as uncompressed objects requires `s3:DeleteObject` under the segment path, so that a push replaces the segment already there.|`zip`|
+|`druid.storage.zip`|Deprecated. Use `druid.storage.compressionFormat` instead. Whether segments in `s3` are written as directories (`false`) or zip files (`true`).|`true`|
+|`druid.storage.transfer.useTransferManager`| If true, use AWS S3 Transfer Manager to upload segments to S3.|true|
+|`druid.storage.transfer.minimumUploadPartSize`| Minimum size (in bytes) of each part in a multipart upload. Must be between 5242880 (5 MiB) and 5368709120 (5 GiB), the range S3 permits for every part except the last. Larger parts mean fewer requests per upload, which matters when many tasks write concurrently under one key prefix.|20971520 (20 MB)|
+|`druid.storage.transfer.multipartUploadThreshold`| The file size threshold (in bytes) above which a file upload is converted into a multipart upload instead of a single PUT request.| 20971520 (20 MB)|
+|`druid.storage.transfer.asyncHttpClientType`| Async HTTP client implementation used by the S3 Transfer Manager. Accepted values: `crt` (Amazon CRT) or `netty` (Netty NIO).|`crt`|
+
+## Configuration
+
+### S3 authentication methods
+
+You can provide credentials to connect to S3 in a number of ways, whether for [deep storage](#deep-storage) or as an [ingestion source](#reading-data-from-s3).
+
+The configuration options are listed in order of precedence.  For example, if you would like to use profile information given in `~/.aws/credentials`, do not set `druid.s3.accessKey` and `druid.s3.secretKey` in your Druid config file because they would take precedence.
+
+|order|type|details|
+|--------|-----------|-------|
+|1|Druid config file|Based on your runtime.properties if it contains values `druid.s3.accessKey` and `druid.s3.secretKey` |
+|2|Custom properties file| Based on custom properties file where you can supply `sessionToken`, `accessKey` and `secretKey` values. This file is provided to Druid through `druid.s3.fileSessionCredentials` properties|
+|3|Environment variables|Based on environment variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`|
+|4|Java system properties|Based on JVM properties `aws.accessKeyId` and `aws.secretKey` |
+|5|Profile information|Based on credentials you may have on your druid instance (generally in `~/.aws/credentials`)|
+|6|ECS container credentials|Based on environment variables available on AWS ECS (AWS_CONTAINER_CREDENTIALS_RELATIVE_URI or AWS_CONTAINER_CREDENTIALS_FULL_URI) as described in the [EC2ContainerCredentialsProviderWrapper documentation](https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/auth/EC2ContainerCredentialsProviderWrapper.html)|
+|7|Instance profile information|Based on the instance profile you may have attached to your druid instance|
+
+For more information, refer to the [Amazon Developer Guide](https://docs.aws.amazon.com/fr_fr/sdk-for-java/v1/developer-guide/credentials).
+
+Alternatively, you can bypass this chain by specifying an access key and secret key using a [Properties Object](/ingestion/input-sources#s3-input-source) inside your ingestion specification.
+
+Whichever credentials are resolved are then used to assume any `assumeRoleArn` named by an ingestion spec or export destination. Setting `druid.s3.intermediateAssumeRoleArn` inserts one role in between: the resolved credentials assume that role first, and the resulting credentials assume `assumeRoleArn`. Keys given in an ingestion spec's Properties Object skip the intermediate role and assume `assumeRoleArn` directly.
+
+Set `druid.s3.intermediateAssumeRoleArn` on every process that builds an S3 input source or export destination:
+
+* Peons, which run ingestion and export tasks. Peons inherit the Middle Manager's runtime properties, so set it in the Middle Manager's `runtime.properties`, or set `druid.indexer.fork.property.druid.s3.intermediateAssumeRoleArn` there to apply it to Peons only.
+* Indexers, which run tasks in their own process.
+* The Overlord, which runs the sampler used by the web console's data loader.
+
+A process that doesn't have the property set keeps assuming `assumeRoleArn` directly, so leaving it out of one of these causes the same ingestion to succeed on some processes and fail on others.
+
+<Warning>
+Scope an intermediate role to a single trust boundary. Druid assumes it with no external ID, so every role that trusts it is reachable by every ingestion spec and `EXPORT` statement that any process using the role can run. If several clusters share one ARN, the bucket owner's trust policy can no longer tell those clusters apart, and a user of any one of them can assume any role that trusts the shared intermediate role.
+
+Note that `assumeRoleArn` and `assumeRoleExternalId` both come from whoever writes the spec or `EXPORT` statement, so the external ID doesn't restrict which roles a spec author can reach. Treat it as a value spec authors supply rather than a secret the cluster holds, and have the bucket owner's trust policy turn on something spec authors don't control, such as an intermediate role used by only one cluster.
+</Warning>
+
+
+Druid masks S3 credentials such as `druid.s3.accessKey` and `druid.s3.secretKey` in its logs by default. To mask additional properties, add words to [`druid.server.hiddenProperties`](/configuration/index#common-endpoints-configuration), keeping the default words in the list.
+
+### S3 permissions settings
+
+To manage the permissions for objects in an S3 bucket, you can use either ACLs or Object Ownership. The permissions required for each method are different.
+
+By default, Druid uses ACLs. With ACLs, any object that Druid puts into the bucket inherits the ACL settings from the bucket.
+
+You can switch from using ACLs to Object Ownership by setting `druid.storage.disableAcl` to `true`. The bucket owner owns any object that gets created, so you need to use S3's bucket policies to manage permissions.
+
+Note that this setting only affects Druid's behavior. Changing S3 to use Object Ownership requires additional configuration. For more information, see the AWS documentation on [Controlling ownership of objects and disabling ACLs for your bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html).
+
+#### ACL permissions
+
+If you're using ACLs, Druid needs the following permissions:
+
+* `s3:GetObject`
+* `s3:PutObject`
+* `s3:DeleteObject`
+* `s3:GetBucketAcl`
+* `s3:PutObjectAcl`
+
+#### Object Ownership permissions
+
+If you're using Object Ownership, Druid needs the following permissions:
+
+* `s3:GetObject`
+* `s3:PutObject`
+* `s3:DeleteObject`
+
+### Access Points and Multi-Region Access Points
+
+You can set `druid.storage.bucket` and `druid.indexer.logs.s3Bucket` to the ARN of an [S3 Access Point](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) or a [Multi-Region Access Point](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html) instead of a bucket name. For example:
+
+```properties
+druid.storage.bucket=arn:aws:s3::123456789012:accesspoint/abcdef0123456.mrap
+```
+
+Druid accepts both the `accesspoint/<name>` form that AWS documents and the `accesspoint:<name>` form, and converts the first to the second. In the `uris` and `prefixes` of an [S3 input source](/ingestion/input-sources#s3-input-source), and in `druid.export.storage.s3.allowedExportPaths`, use the `accesspoint:<name>` form, for example `s3://arn:aws:s3::123456789012:accesspoint:abcdef0123456.mrap/path/to/file.json`.
+
+When using an ARN:
+
+* Set `druid.storage.disableAcl=true` for a Multi-Region Access Point, and `druid.indexer.logs.disableAcl=true` if task logs use one. With ACLs enabled, Druid looks up the bucket owner using `GetBucketAcl`, which Multi-Region Access Points do not [support](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MrapOperations.html). If ACLs are enabled for a Multi-Region Access Point ARN, Druid rejects the configuration before making any upload or move request. Regional Access Points support `GetBucketAcl`, so ACLs can stay enabled for them.
+* Druid sends requests for a regional Access Point to the Region in its ARN, even if that differs from `druid.s3.endpoint.signingRegion`. The ARN and the client must be in the same AWS partition.
+* Leave `druid.s3.enablePathStyleAccess` set to `false`. The AWS SDK rejects ARN buckets with path-style addressing.
+* Multi-Region Access Points do not support the multi-object `DeleteObjects` operation. Druid deletes objects behind a Multi-Region Access Point with one `DeleteObject` request per object, so killing segments and cleaning up task logs or durable storage sends more requests than with a bucket.
+* Requests to a Multi-Region Access Point are signed with SigV4A. If you use temporary credentials, request them from a regional AWS STS endpoint. Credentials from the global endpoint `sts.amazonaws.com` work only if you set its session tokens to be valid in all AWS Regions. See [Multi-Region Access Point restrictions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html).
+* Moving or archiving segments stored behind a Multi-Region Access Point is not supported. S3 accepts a Multi-Region Access Point only as the destination of `CopyObject`, not the source, so Druid fails these move requests. A Multi-Region Access Point can still be the target of a move from a bucket or regional Access Point.
+
+### AWS region
+
+The AWS SDK requires that a target region be specified.  You can set these by using the JVM system property `aws.region` or by setting an environment variable `AWS_REGION`.
+
+For example, to set the region to 'us-east-1' through system properties:
+
+* Add `-Daws.region=us-east-1` to the `jvm.config` file for all Druid services.
+* Add `"-Daws.region=us-east-1"` to `druid.indexer.runner.javaOptsArray` in [Middle Manager configuration](/configuration/index#middle-manager-configuration) so that the property will be passed to Peon (worker) processes.
+
+### Connecting to S3 configuration
+
+|Property|Description|Default|
+|--------|-----------|-------|
+|`druid.s3.accessKey`|S3 access key. See [S3 authentication methods](#s3-authentication-methods) for more details|Can be omitted according to authentication methods chosen.|
+|`druid.s3.secretKey`|S3 secret key. See [S3 authentication methods](#s3-authentication-methods) for more details|Can be omitted according to authentication methods chosen.|
+|`druid.s3.fileSessionCredentials`|Path to properties file containing `sessionToken`, `accessKey` and `secretKey` value. One key/value pair per line (format `key=value`). See [S3 authentication methods](#s3-authentication-methods) for more details |Can be omitted according to authentication methods chosen.|
+|`druid.s3.intermediateAssumeRoleArn`|AWS ARN of a role to assume before assuming the `assumeRoleArn` given by an ingestion spec or export destination. Lets a bucket owner's trust policy name one fixed ARN instead of a different principal for every Druid cluster. See [S3 authentication methods](#s3-authentication-methods) for more details.|None|
+|`druid.s3.protocol`|Communication protocol type to use when sending requests to AWS. `http` or `https` can be used. This configuration would be ignored if `druid.s3.endpoint.url` is filled with a URL with a different protocol.|`https`|
+|`druid.s3.disableChunkedEncoding`|Disables chunked encoding. See [AWS document](https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/s3/AmazonS3Builder.html#disableChunkedEncoding--) for details.|false|
+|`druid.s3.enablePathStyleAccess`|Enables path style access. See [AWS document](https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/s3/AmazonS3Builder.html#enablePathStyleAccess--) for details.|false|
+|`druid.s3.enableLegacyMd5`|Uses `Content-MD5` for operations that require a request checksum and disables the optional `CRC32` checksums that AWS SDK v2 calculates by default since version 2.30.0. Enable this only for S3-compatible storage that rejects the newer checksum headers. See [AWS document](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/s3-checksums.html) for details.|false|
+|`druid.s3.crossRegionAccessEnabled`|Enables cross-region access for S3 requests. When enabled, the S3 client automatically detects the correct region for a bucket on first access and caches it for subsequent requests.|false|
+|`druid.s3.retryMode`|Retry strategy for AWS clients built from this configuration. One of `standard`, `adaptive` or `legacy`. See [AWS document](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html) for details about each mode.|`standard`|
+|`druid.s3.maxAttempts`|Total attempts per HTTP request, including the first, so `1` disables SDK retries. When unset, the SDK default count defined by `druid.s3.retryMode` applies.|null (the retry mode's own default)|
+|`druid.s3.forceGlobalBucketAccessEnabled`|**Deprecated.** Use `druid.s3.crossRegionAccessEnabled` instead. Only used as a fallback if `crossRegionAccessEnabled` is not explicitly set.|null|
+|`druid.s3.endpoint.url`|Service endpoint either with or without the protocol.|None|
+|`druid.s3.endpoint.signingRegion`|Region to use for SigV4 signing of requests (e.g. us-west-1).|None|
+|`druid.s3.proxy.host`|Proxy host to connect through.|None|
+|`druid.s3.proxy.port`|Port on the proxy host to connect through.|None|
+|`druid.s3.proxy.username`|User name to use when connecting through a proxy.|None|
+|`druid.s3.proxy.password`|Password to use when connecting through a proxy.|None|
+|`druid.storage.sse.type`|Server-side encryption type. Should be one of `s3`, `kms`, and `custom`. See the below [Server-side encryption section](#server-side-encryption) for more details.|None|
+|`druid.storage.sse.kms.keyId`|AWS KMS key ID. This is used only when `druid.storage.sse.type` is `kms` and can be empty to use the default key ID.|None|
+|`druid.storage.sse.custom.base64EncodedKey`|Base64-encoded key. Should be specified if `druid.storage.sse.type` is `custom`.|None|
+
+## Server-side encryption
+
+You can enable [server-side encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption) by setting
+`druid.storage.sse.type` to a supported type of server-side encryption. The current supported types are:
+
+* s3: [Server-side encryption with S3-managed encryption keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption)
+* kms: [Server-side encryption with AWS KMS–Managed Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingKMSEncryption)
+* custom: [Server-side encryption with Customer-Provided Encryption Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/ServerSideEncryptionCustomerKeys)
+
+Druid applies the configured encryption to deep storage, task logs, MSQ durable storage, and S3 exports. This includes multipart uploads.
+
+When you use `kms`, the KMS key policy must grant `kms:GenerateDataKey` and `kms:Decrypt` to the roles that write to S3, because AWS requires both for KMS-encrypted multipart uploads. Grant `kms:Decrypt` to every role that reads from S3, including Brokers that read MSQ query results from durable storage and any systems outside Druid that read exported files.

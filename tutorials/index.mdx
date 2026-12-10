@@ -1,0 +1,204 @@
+---
+title: Local quickstart
+description: "Install Apache Druid locally, launch all services with a single command, ingest the Wikipedia sample dataset, and run your first Druid SQL query."
+---
+
+This quickstart helps you install Apache® Druid and introduces you to Druid ingestion and query features. For this tutorial, you need a machine with at least 6 GiB of RAM.
+
+In this quickstart, you'll:
+- Install Apache Druid 39.0.0
+- Start up local Druid services and the Web Console
+- Use Druid SQL to ingest and query sample data
+
+<Tip>
+  Druid supports streaming (Kafka, Kinesis), SQL-based batch (MSQ), and native batch ingestion. Once you finish this quickstart, refer to the [Ingestion overview](/ingestion/index) to choose the best method for your workload.
+</Tip>
+
+## Prerequisites
+
+You can follow these steps on a relatively modest machine, such as a workstation or virtual server with 6 GiB of RAM.
+
+The software requirements for the installation machine are:
+
+* Linux, macOS, or other Unix-like OS (Windows is not supported)
+* [Java 25](/operations/java)
+* Python 3 
+* Perl 5
+
+Java must be available. Either it is on your path, or set one of the `JAVA_HOME` or `DRUID_JAVA_HOME` environment variables. You can run `apache-druid-39.0.0/bin/verify-java` to verify Java requirements for your environment.
+
+<Note>
+  Before installing a production Druid instance, review the [security overview](/operations/security-overview). Avoid running Druid as the `root` user—create a dedicated service account instead.
+</Note>
+
+## Install Druid
+
+Download the [Apache Druid ](https://druid.apache.org/downloads)39.0.0[ release](https://druid.apache.org/downloads).
+
+In your terminal, extract the archive and change into the distribution directory:
+
+```bash
+tar -xzf apache-druid-39.0.0-bin.tar.gz
+cd apache-druid-39.0.0
+```
+
+The distribution directory contains `LICENSE` and `NOTICE` files and subdirectories for executable files, configuration files, sample data, and extensions.
+
+## Start up Druid services
+
+Start up Druid services using the automatic single-machine configuration. This configuration includes default settings appropriate for this tutorial (see `conf/druid/auto`).
+
+From the `apache-druid-39.0.0` package root, run:
+
+```bash
+./bin/start-druid
+```
+
+This launches instances of ZooKeeper and the Druid services.
+For example:
+
+```bash
+$ ./bin/start-druid
+[Tue Nov 29 16:31:06 2022] Starting Apache Druid.
+[Tue Nov 29 16:31:06 2022] Open http://localhost:8888/ in your browser to access the web console.
+[Tue Nov 29 16:31:06 2022] Or, if you have enabled TLS, use https on port 9088.
+[Tue Nov 29 16:31:06 2022] Starting services with log directory [/apache-druid-39.0.0/log].
+[Tue Nov 29 16:31:06 2022] Running command[zk]: bin/run-zk conf
+[Tue Nov 29 16:31:06 2022] Running command[broker]: bin/run-druid broker /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms1187m -Xmx1187m -XX:MaxDirectMemorySize=791m'
+[Tue Nov 29 16:31:06 2022] Running command[router]: bin/run-druid router /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms128m -Xmx128m'
+[Tue Nov 29 16:31:06 2022] Running command[coordinator-overlord]: bin/run-druid coordinator-overlord /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms1290m -Xmx1290m'
+[Tue Nov 29 16:31:06 2022] Running command[historical]: bin/run-druid historical /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms1376m -Xmx1376m -XX:MaxDirectMemorySize=2064m'
+[Tue Nov 29 16:31:06 2022] Running command[middleManager]: bin/run-druid middleManager /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms64m -Xmx64m' '-Ddruid.worker.capacity=2 -Ddruid.indexer.runner.javaOptsArray=["-server","-Duser.timezone=UTC","-Dfile.encoding=UTF-8","-XX:+ExitOnOutOfMemoryError","-Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager","-Xms256m","-Xmx256m","-XX:MaxDirectMemorySize=256m"]'
+```
+
+Druid may use up to 80% of total available system memory. To cap memory explicitly, pass `-m`, for example `./bin/start-druid -m 16g`.
+
+Druid stores persistent state (metadata store and data segments) in `apache-druid-39.0.0/var` and service logs in `apache-druid-39.0.0/log`. Delete the `var` directory at any time to reset to a fresh instance, and press `Ctrl+C` in the terminal to stop all services.
+
+## Open the web console 
+
+After starting the Druid services, open the [web console](/operations/web-console) at [http://localhost:8888](http://localhost:8888). 
+
+<Frame>![web console](/images/druid-assets/tutorial-quickstart-01.png "web console")</Frame>
+
+It may take a few seconds for all Druid services to finish starting, including the [Druid router](/design/router), which serves the console. If you attempt to open the web console before startup is complete, wait a few moments and refresh.
+
+In this quickstart, you use the web console to perform ingestion. The MSQ task engine specifically uses the **Query** view to edit and run SQL queries.
+For a complete walkthrough of the **Query** view, see [UI walkthrough](/operations/web-console).
+
+## Load data
+
+The Druid distribution bundles the `wikiticker-2015-09-12-sampled.json.gz` sample dataset in `quickstart/tutorial/`, representing Wikipedia page edits for a single day.
+
+<Steps>
+<Step title="Open external data connector">
+In the **Query** view, click **Connect external data**.
+</Step>
+<Step title="Point to the local sample file">
+Select the **Local disk** tile and enter:
+
+- **Base directory**: `quickstart/tutorial/`
+
+- **File filter**: `wikiticker-2015-09-12-sampled.json.gz` 
+
+<Frame>![Data location](/images/druid-assets/tutorial-quickstart-02.png "Data location")</Frame>
+
+Entering the base directory and [wildcard file filter](https://commons.apache.org/proper/commons-io/apidocs/org/apache/commons/io/filefilter/WildcardFileFilter.html) separately lets you ingest multiple matching files in one job.
+</Step>
+<Step title="Connect and inspect schema">
+Click **Connect data**. On the **Parse** page, inspect the parsed rows, customize the **Input format** if needed, and verify the primary timestamp column (`__time`).
+
+<Frame>
+  ![Data sample](/images/druid-assets/tutorial-quickstart-03.png "Data sample")
+</Frame>
+</Step>
+<Step title="Generate the SQL ingestion query">
+Click **Done** to return to the **Query** view with the auto-generated SQL query targeting `wikiticker-2015-09-12-sampled`.
+<Accordion title="Show the generated SQL ingestion query">
+  ```sql expandable
+  REPLACE INTO "wikiticker-2015-09-12-sampled" OVERWRITE ALL
+  WITH input_data AS (SELECT *
+  FROM TABLE(
+    EXTERN(
+      '{"type":"local","baseDir":"quickstart/tutorial/","filter":"wikiticker-2015-09-12-sampled.json.gz"}',
+      '{"type":"json"}',
+      '[{"name":"time","type":"string"},{"name":"channel","type":"string"},{"name":"cityName","type":"string"},{"name":"comment","type":"string"},{"name":"countryIsoCode","type":"string"},{"name":"countryName","type":"string"},{"name":"isAnonymous","type":"string"},{"name":"isMinor","type":"string"},{"name":"isNew","type":"string"},{"name":"isRobot","type":"string"},{"name":"isUnpatrolled","type":"string"},{"name":"metroCode","type":"long"},{"name":"namespace","type":"string"},{"name":"page","type":"string"},{"name":"regionIsoCode","type":"string"},{"name":"regionName","type":"string"},{"name":"user","type":"string"},{"name":"delta","type":"long"},{"name":"added","type":"long"},{"name":"deleted","type":"long"}]'
+       )
+     ))
+  SELECT
+    TIME_PARSE("time") AS __time,
+    channel,
+    cityName,
+    comment,
+    countryIsoCode,
+    countryName,
+    isAnonymous,
+    isMinor,
+    isNew,
+    isRobot,
+    isUnpatrolled,
+    metroCode,
+    namespace,
+    page,
+    regionIsoCode,
+    regionName,
+    user,
+    delta,
+    added,
+    deleted
+  FROM input_data
+  PARTITIONED BY DAY
+  ```
+</Accordion>
+</Step>
+<Step title="Rename datasource and run">
+Optionally click **Preview** to inspect the output shape, then edit the first line of the query to change the destination table from `wikiticker-2015-09-12-sampled` to `wikipedia`. Click **Run** to execute the MSQ ingestion task.
+
+<Frame>
+  ![Run query](/images/druid-assets/tutorial-quickstart-04.png "Run query")
+</Frame>
+
+A successful task means Druid data servers have loaded your new segments.
+</Step>
+</Steps>
+
+## Query data
+
+Once the ingestion job completes, run the following query in the **Query** view to list the top edited Wikipedia channels:
+
+```sql
+SELECT
+  channel,
+  COUNT(*)
+FROM "wikipedia"
+GROUP BY channel
+ORDER BY COUNT(*) DESC
+```
+
+<Frame>![Query view](/images/druid-assets/tutorial-quickstart-05.png "Query view")</Frame>
+
+Congratulations! You've gone from downloading Apache Druid to querying columnar segments with the MSQ task engine.
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Druid SQL overview" icon="magnifying-glass" href="/querying/sql">
+    Explore SQL syntax, DataSketches, window functions, UNNEST, and PIVOT.
+  </Card>
+
+  <Card title="Stream from Apache Kafka" icon="bolt" href="/tutorials/tutorial-kafka">
+    Ingest live streaming events from Kafka topics with exactly-once semantics.
+  </Card>
+
+  <Card title="SQL-based external ingestion" icon="database" href="/tutorials/tutorial-msq-extern">
+    Load S3, GCS, Azure, or HTTP datasets using `EXTERN` and MSQ tasks.
+  </Card>
+
+  <Card title="Druid SQL HTTP API" icon="code" href="/api-reference/sql-api">
+    Query Druid programmatically over `/druid/v2/sql` with our interactive request builder.
+  </Card>
+</Columns>
+
+<Note>
+  After stopping Druid services, you can start clean next time by deleting the `var` directory from the Druid root directory and re-running `./bin/start-druid`.
+</Note>

@@ -1,0 +1,54 @@
+---
+title: SQL query context
+---
+
+<Info>
+Apache® Druid supports two query languages: Druid SQL and [native queries](/querying/querying).
+ This document describes the SQL language.
+</Info>
+
+
+In Apache® Druid, you can control how your [Druid SQL queries](/querying/sql) queries run by using query context parameters. The parameters let you adjust aspects of query processing such as using approximations, selecting particular filters, controlling how lookups are executed.
+
+For additional context parameters supported for all query types, refer to [Query context reference](/querying/query-context-reference). To learn how to set the query context, see [Set query context](/querying/query-context).
+
+The following query context parameters apply to Druid SQL only. See the [query context reference](/querying/query-context-reference#druid-sql-parameters) for details.
+
+{/* BEGIN GENERATED QUERY CONTEXT PARAMETER TABLE: queries=SQL engines~NATIVE queryTypes= */}
+
+|Parameter|Description|Default|
+|---|---|---|
+|[`enableJoinLeftTableScanDirect`](/querying/query-context-reference#enablejoinlefttablescandirect)|If `true`, Druid pushes a join whose left child is a filtered scan down to the data servers, instead of running the scan as a query and joining on the Broker.|`false`|
+|[`enableTimeBoundaryPlanning`](/querying/query-context-reference#enabletimeboundaryplanning)|If `true`, Druid converts SQL queries to [time boundary queries](/querying/timeboundaryquery) wherever possible.|`false`|
+|[`engine`](/querying/query-context-reference#engine)|SQL engine that runs the query through the `/druid/v2/sql` endpoint.|`native`|
+|[`inFunctionExprThreshold`](/querying/query-context-reference#infunctionexprthreshold)|At or beyond this threshold number of values, SQL `IN` is eligible for execution using the native function `scalar_in_array` rather than an <code>&#124;&#124;</code> of `==`, even if the number of values is below `inFunctionThreshold`.|`2`|
+|[`inFunctionThreshold`](/querying/query-context-reference#infunctionthreshold)|At or beyond this threshold number of values, Druid converts SQL `IN` to [`SCALAR_IN_ARRAY`](/querying/sql-functions#scalar_in_array).|`100`|
+|[`inSubQueryThreshold`](/querying/query-context-reference#insubquerythreshold)|At or beyond this threshold number of values, Druid converts SQL `IN` to `JOIN` on an inline table.|`2147483647`|
+|[`maxNumericInFilters`](/querying/query-context-reference#maxnumericinfilters)|Max limit for the amount of numeric values that Druid can compare for a string type dimension when the entire SQL WHERE clause of a query translates only to an [OR](/querying/filters#or) of [bound filter](/querying/filters#bound-filter).|`druid.sql.planner.maxNumericInFilters`|
+|[`maxPlanningTimeMs`](/querying/query-context-reference#maxplanningtimems)|Maximum wall-clock time, in milliseconds, allowed for planning this query on the Broker.|`0`|
+|[`sqlFinalizeOuterSketches`](/querying/query-context-reference#sqlfinalizeoutersketches)|If `false` (default behavior in Druid 25.0.0 and later), `DS_HLL`, `DS_THETA`, and `DS_QUANTILES_SKETCH` return sketches in query results.|`false`|
+|[`sqlPlannerBloat`](/querying/query-context-reference#sqlplannerbloat)|Calcite parameter which controls whether to merge two Project operators, or push a Filter below a Project, when inlining expressions causes complexity to increase.|`1000`|
+|[`sqlPullUpLookup`](/querying/query-context-reference#sqlpulluplookup)|Whether to consider the [pull-up rewrite](/querying/lookups#pull-up) of the `LOOKUP` function during SQL planning.|`true`|
+|[`sqlQueryId`](/querying/query-context-reference#sqlqueryid)|SQL query ID.|auto-generated|
+|[`sqlReverseLookup`](/querying/query-context-reference#sqlreverselookup)|Whether to consider the [reverse-lookup rewrite](/querying/lookups#reverse-lookup) of the `LOOKUP` function during SQL planning.|`true`|
+|[`sqlReverseLookupThreshold`](/querying/query-context-reference#sqlreverselookupthreshold)|Maximum size of `IN` filter to create when applying a [reverse-lookup rewrite](/querying/lookups#reverse-lookup).|`10000`|
+|[`sqlScanTimeOrder`](/querying/query-context-reference#sqlscantimeorder)|When set to `ascending` or `descending`, `SELECT` statements automatically apply this sort order to tables.|`none`|
+|[`sqlStringifyArrays`](/querying/query-context-reference#sqlstringifyarrays)|If `true`, Druid serializes result columns with array values as JSON strings in the response instead of arrays.|`true`, except for JDBC connections, where it's always `false`|
+|[`sqlTimeCondition`](/querying/query-context-reference#sqltimecondition)|Time condition to apply to all tables that the query reads, except global tables on the right side of a JOIN.|none|
+|[`sqlTimeZone`](/querying/query-context-reference#sqltimezone)|Time zone for a connection.|`druid.sql.planner.sqlTimeZone`|
+|[`sqlUseBoundAndSelectors`](/querying/query-context-reference#sqluseboundandselectors)|If `false` (default behavior in Druid 27.0.0 and later), the SQL planner uses [equality](/querying/filters#equality-filter), [null](/querying/filters#null-filter), and [range](/querying/filters#range-filter) filters instead of [selector](/querying/filters#selector-filter) and [bounds](/querying/filters#bound-filter).|`false`|
+|[`sqlUseExtractionFns`](/querying/query-context-reference#sqluseextractionfns)|If false, the SQL planner avoids using [`extractionFn`](/querying/dimensionspecs#extraction-functions) in favor of using other constructs such as [virtual columns](/querying/virtual-columns).|`false`|
+|[`useApproximateCountDistinct`](/querying/query-context-reference#useapproximatecountdistinct)|Whether to use an approximate cardinality algorithm for `COUNT(DISTINCT foo)`.|`druid.sql.planner.useApproximateCountDistinct`|
+|[`useApproximateTopN`](/querying/query-context-reference#useapproximatetopn)|If `true`, Druid converts SQL queries to approximate [TopN queries](/querying/topnquery) wherever possible.|`druid.sql.planner.useApproximateTopN`|
+|[`useDruidEngineForSystemTables`](/querying/query-context-reference#usedruidengineforsystemtables)|Runs queries on supported [system tables](/querying/sql-metadata-tables#native-query-execution) on the query engine instead of the Broker's built-in SQL interpreter (Calcite `Bindable` execution), when the resolved SQL engine is `native`.|`false`|
+|[`useGroupingSetForExactDistinct`](/querying/query-context-reference#usegroupingsetforexactdistinct)|Whether to use grouping sets to execute queries with multiple exact distinct aggregations.|`druid.sql.planner.useGroupingSetForExactDistinct`|
+|[`useLexicographicTopN`](/querying/query-context-reference#uselexicographictopn)|If `true`, Druid can use [TopN queries](/querying/topnquery) with lexicographic dimension ordering.|`druid.sql.planner.useLexicographicTopN`|
+|[`useNativeQueryExplain`](/querying/query-context-reference#usenativequeryexplain)|If `true`, `EXPLAIN PLAN FOR` returns the explain plan as a JSON representation of equivalent native query, else it returns the original version of explain plan generated by Calcite.|`druid.sql.planner.useNativeQueryExplain`|
+
+{/* END GENERATED QUERY CONTEXT PARAMETER TABLE */}
+
+## Learn more
+- [Set query context](/querying/query-context) for how to set the query context.
+- [Query context reference](/querying/query-context-reference)  for available query context parameters.
+- [Overriding default query context values](/configuration/index#overriding-default-query-context-values) for how to set cluster-wide defaults for any query context parameter with `druid.query.default.context.*`.
+- [MSQ context parameters](/multi-stage-query/reference#context-parameters) for how to set context parameters for Multi-Stage Queries.

@@ -1,0 +1,23 @@
+---
+title: Middle Manager service
+sidebarTitle: Middle Manager
+---
+
+The Middle Manager service is a worker service that executes submitted tasks. Middle Managers forward tasks to [Peons](/design/peons) that run in separate JVMs.
+Druid uses separate JVMs for tasks to isolate resources and logs. Each Peon is capable of running only one task at a time, whereas a Middle Manager may have multiple Peons.
+
+## Configuration
+
+For Apache® Druid Middle Manager service configuration, see [Middle Manager and Peons](/configuration/index#middle-manager-and-peon).
+
+For basic tuning guidance for the Middle Manager service, see [Basic cluster tuning](/operations/basic-cluster-tuning#middle-manager).
+
+## HTTP endpoints
+
+For a list of API endpoints supported by the Middle Manager, see the [Service status API reference](/api-reference/service-status-api#middle-manager).
+
+## Running
+
+```
+org.apache.druid.cli.Main server middleManager
+```

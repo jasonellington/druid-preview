@@ -1,0 +1,453 @@
+---
+title: Architecture
+description: "Explore Apache Druid's decoupled cloud-native services, server roles, external dependencies, and scatter-gather query and streaming ingestion paths."
+---
+
+Druid has a distributed architecture that is designed to be cloud-friendly and easy to operate. You can configure and scale services independently for maximum flexibility over cluster operations. This design includes enhanced fault tolerance: an outage of one component does not immediately affect other components.
+
+## Interactive topology explorer
+
+Toggle between **Query Path**, **Streaming Ingestion**, and **Control Plane** below, or click any service node to inspect its role, default port, scaling profile, and fault isolation.
+
+<DruidArchitectureExplorer />
+
+The following diagram shows the services that make up the Druid architecture, their typical arrangement across servers, and how queries and data flow through this architecture.
+
+<Frame>![Druid architecture](/images/druid-assets/druid-architecture.svg)</Frame>
+
+The following sections describe the components of this architecture.
+
+## Druid services
+
+Druid has several specialized service types that you can scale independently:
+
+<Columns cols={2}>
+  <Card title="Coordinator" icon="scale-balanced" horizontal href="/design/coordinator">
+    Manages segment availability, load rules, and balancing across Historicals.
+  </Card>
+
+  <Card title="Overlord" icon="list-check" horizontal href="/design/overlord">
+    Controls assignment of streaming and batch ingestion workloads and segment publishing.
+  </Card>
+
+  <Card title="Broker" icon="code-branch" horizontal href="/design/broker">
+    Plans SQL queries, fans out subqueries to data servers, and merges results.
+  </Card>
+
+  <Card title="Router" icon="network-wired" horizontal href="/design/router">
+    Provides the unified API gateway on port 8888 and serves the Druid Web Console.
+  </Card>
+
+  <Card title="Historical" icon="hard-drive" horizontal href="/design/historical">
+    Caches immutable segments on local SSD/memory and serves low-latency read queries.
+  </Card>
+
+  <Card title={"MiddleManager & Peon"} icon="gears" horizontal href="/design/middlemanager">
+    Spawns isolated per-task JVM Peons to ingest streaming and batch data into segments.
+  </Card>
+
+  <Card title="Indexer (optional)" icon="microchip" horizontal href="/design/indexer">
+    Single-JVM thread-based alternative to MiddleManager + Peon for shared task resources.
+  </Card>
+</Columns>
+
+You can view services in the **Services** tab in the web console: 
+
+<Frame>![Druid services](/images/druid-assets/services-overview.png "Services in the web console")</Frame>
+
+## Druid servers
+
+You can deploy Druid services according to your preferences. For ease of deployment, we recommend organizing them into three server types: [Master](#master-server), [Query](#query-server), and [Data](#data-server).
+
+### Master server
+
+A Master server manages data ingestion and availability. It is responsible for starting new ingestion jobs and coordinating availability of data on the [Data server](#data-server).
+
+Master servers divide operations between Coordinator and Overlord services.
+
+#### Coordinator service
+
+[Coordinator](/design/coordinator) services watch over the Historical services on the Data servers. They are responsible for assigning segments to specific servers, and for ensuring segments are well-balanced across Historicals.
+
+#### Overlord service
+
+[Overlord](/design/overlord) services watch over the Middle Manager services on the Data servers and are the controllers of data ingestion into Druid. They are responsible for assigning ingestion tasks to Middle Managers and for coordinating segment publishing.
+
+### Query server
+
+A Query server provides the endpoints that users and client applications interact with, routing queries to Data servers or other Query servers (and optionally proxied Master server requests).
+
+Query servers divide operations between Broker and Router services.
+
+#### Broker service
+
+[Broker](/design/broker) services receive queries from external clients and forward those queries to Data servers. When Brokers receive results from those subqueries, they merge those results and return them to the caller. Typically, you query Brokers rather than querying Historical or Middle Manager services on Data servers directly.
+
+#### Router service
+
+[**Router**](/design/router) services provide a unified API gateway in front of Brokers, Overlords, and Coordinators.
+
+The Router service also runs the [web console](/operations/web-console), a UI for loading data, managing datasources and tasks, and viewing server status and segment information.
+
+### Data server
+
+A Data server executes ingestion jobs and stores queryable data.
+
+Data servers divide operations between Historical and Middle Manager services.
+
+#### Historical service
+
+[**Historical**](/design/historical) services handle storage and querying on historical data, including any streaming data that has been in the system long enough to be committed. Historical services download segments from deep storage and respond to queries about these segments. They don't accept writes.
+
+#### Middle Manager service
+
+[**Middle Manager**](/design/middlemanager) services handle ingestion of new data into the cluster. They are responsible
+for reading from external data sources and publishing new Druid segments.
+
+##### Peon service
+
+[**Peon**](/design/peons) services are task execution engines spawned by Middle Managers. Each Peon runs a separate JVM and is responsible for executing a single task. Peons always run on the same host as the Middle Manager that spawned them.
+
+#### Indexer service (optional)
+
+[**Indexer**](/design/indexer) services are an alternative to Middle Managers and Peons. Instead of
+forking separate JVM processes per-task, the Indexer runs tasks as individual threads within a single JVM process.
+
+The Indexer is designed to be easier to configure and deploy compared to the MiddleManager + Peon system and to better enable resource sharing across tasks, which can help streaming ingestion. The Indexer is currently designated [experimental](/development/experimental).
+
+Typically, you would deploy one of the following: MiddleManagers, [MiddleManager-less ingestion using Kubernetes®](/development/extensions-core/k8s-jobs), or Indexers. You wouldn't deploy more than one of these options.
+
+## Colocation of services
+
+Colocating Druid services by server type generally results in better utilization of hardware resources for most clusters.
+For very large scale clusters, it can be desirable to split the Druid services such that they run on individual servers to avoid resource contention.
+
+This section describes guidelines and configuration parameters related to service colocation.
+
+### Coordinators and Overlords
+
+The workload on the Coordinator service tends to increase with the number of segments in the cluster. The Overlord's workload also increases based on the number of segments in the cluster, but to a lesser degree than the Coordinator.
+
+In clusters with very high segment counts, it can make sense to separate the Coordinator and Overlord services to provide more resources for the Coordinator's segment balancing workload.
+
+You can run the Coordinator and Overlord services as a single combined service by setting the `druid.coordinator.asOverlord.enabled` property.
+For more information, see [Coordinator Operation](/configuration/index#coordinator-operation).
+
+### Historicals and Middle Managers
+
+With higher levels of ingestion or query load, it can make sense to deploy the Historical and Middle Manager services on separate hosts to avoid CPU and memory contention.
+
+The Historical service also benefits from having free memory for memory mapped segments, which can be another reason to deploy the Historical and Middle Manager services separately.
+
+## External dependencies
+
+In addition to its built-in service types, Druid also has three external dependencies. These are intended to be able to
+leverage existing infrastructure, where present.
+
+### Deep storage
+
+Druid uses deep storage to store any data that has been ingested into the system. Deep storage is shared file
+storage accessible by every Druid server. In a clustered deployment, this is typically a distributed object store like S3 or
+HDFS, or a network mounted filesystem. In a single-server deployment, this is typically local disk.
+
+Druid uses deep storage for the following purposes:
+
+- To store all the data you ingest. Segments that get loaded onto Historical services for low latency queries are also kept in deep storage for backup purposes. Additionally, segments that are only in deep storage can be used for [queries from deep storage](/querying/query-from-deep-storage).
+- As a way to transfer data in the background between Druid services. Druid stores data in files called _segments_.
+
+Historical services cache data segments on local disk and serve queries from that cache as well as from an in-memory cache.
+Segments on disk for Historical services provide the low latency querying performance Druid is known for.
+
+You can also query directly from deep storage. When you query segments that exist only in deep storage, you trade some performance for the ability to query more of your data without necessarily having to scale your Historical services.
+
+When determining sizing for your storage, keep the following in mind:
+
+- Deep storage needs to be able to hold all the data that you ingest into Druid.
+- On disk storage for Historical services need to be able to accommodate the data you want to load onto them to run queries. The data on Historical services should be data you access frequently and need to run low latency queries for. 
+
+Deep storage is an important part of Druid's elastic, fault-tolerant design. Druid bootstraps from deep storage even
+if every single data server is lost and re-provisioned.
+
+For more details, please see the [Deep storage](/design/deep-storage) page.
+
+### Metadata storage
+
+The metadata storage holds various shared system metadata such as segment usage information and task information. In a
+clustered deployment, this is typically a traditional RDBMS like PostgreSQL or MySQL. In a single-server
+deployment, it is typically a locally-stored Apache Derby database.
+
+For more details, please see the [Metadata storage](/design/metadata-storage) page.
+
+### ZooKeeper
+
+Used for internal service discovery, coordination, and leader election.
+
+For more details, please see the [ZooKeeper](/design/zookeeper) page.
+
+## Learn more
+
+<Columns cols={3}>
+  <Card title="Storage components" icon="layer-group" href="/design/storage">
+    How segments, deep storage, and local disk caches work together.
+  </Card>
+
+  <Card title="Segments" icon="cubes" href="/design/segments">
+    Columnar compression, dictionary encoding, and bitmap indexes.
+  </Card>
+
+  <Card title="Query processing" icon="bolt" href="/querying/query-processing">
+    Scatter-gather execution across Brokers, Historicals, and Peons.
+  </Card>
+</Columns>
+
+export const DruidArchitectureExplorer = () => {
+  const flows = {
+    query: {
+      label: "Query Path (Scatter-Gather)",
+      summary: "Clients hit the Router, which forwards SQL to a Broker. The Broker prunes segments by time/partition, fans out parallel subqueries to Historicals (committed data) and MiddleManager Peons (real-time data), and merges partial results in milliseconds.",
+      active: ["router", "broker", "historical", "middlemanager"],
+      steps: ["Client / JDBC / BI", "Router (8888)", "Broker (8082)", "Historicals + Peons", "Merged Result"],
+    },
+    ingest: {
+      label: "Streaming Ingestion (Kafka → Segments)",
+      summary: "The Overlord assigns Kafka/Kinesis supervisor tasks to MiddleManagers (or Kubernetes jobs). Tasks index events in memory (immediately queryable!), then hand off immutable columnar segments to Deep Storage and publish metadata to PostgreSQL/MySQL.",
+      active: ["overlord", "middlemanager", "deepstorage", "metadata"],
+      steps: ["Kafka / Kinesis", "Overlord (8090)", "MiddleManager Peons", "Deep Storage (S3/GCS)", "Metadata Store"],
+    },
+    control: {
+      label: "Control Plane & Self-Healing",
+      summary: "ZooKeeper handles leader election and discovery. The Coordinator watches Metadata Storage for newly published segments, assigns them to Historical tiers based on load rules, and re-replicates automatically if a Data server goes down.",
+      active: ["coordinator", "overlord", "zookeeper", "metadata", "historical"],
+      steps: ["Metadata Store", "Coordinator (8081)", "ZooKeeper (2181)", "Historical Tiers", "Balanced Replicas"],
+    },
+  };
+
+  const nodes = {
+    router: {
+      name: "Router",
+      tier: "Query Server",
+      port: "8888 (HTTP) / 9088 (TLS)",
+      role: "Unified API gateway and Web Console host.",
+      scaling: "Stateless — scale horizontally behind a load balancer.",
+      fault: "Optional proxy; clients can also query Brokers directly.",
+      href: "/design/router",
+    },
+    broker: {
+      name: "Broker",
+      tier: "Query Server",
+      port: "8082 (HTTP) / 8282 (TLS)",
+      role: "Plans Druid SQL via Calcite, routes subqueries to Historicals & Peons, and merges results.",
+      scaling: "Scale horizontally for higher query concurrency; tune direct memory for merge buffers.",
+      fault: "Stateless; losing a Broker only interrupts in-flight queries on that node.",
+      href: "/design/broker",
+    },
+    coordinator: {
+      name: "Coordinator",
+      tier: "Master Server",
+      port: "8081 (HTTP) / 8281 (TLS)",
+      role: "Manages segment load/drop rules, replication factors, compaction, and cluster balancing.",
+      scaling: "Active/standby HA pair; Druid 39.0 adds QoS request caps for health protection.",
+      fault: "Queries and streaming ingestion continue uninterrupted during a Coordinator failover.",
+      href: "/design/coordinator",
+    },
+    overlord: {
+      name: "Overlord",
+      tier: "Master Server",
+      port: "8090 (HTTP) / 8290 (TLS)",
+      role: "Assigns streaming supervisors and MSQ/batch tasks to MiddleManagers or K8s pods.",
+      scaling: "Active/standby HA pair backed by Metadata Storage.",
+      fault: "Running tasks continue executing during leader election.",
+      href: "/design/overlord",
+    },
+    historical: {
+      name: "Historical",
+      tier: "Data Server",
+      port: "8083 (HTTP) / 8283 (TLS)",
+      role: "Memory-maps immutable columnar segments from local SSD and serves fast read scans.",
+      scaling: "Scale horizontally by hot-tier data volume and CPU cores (`numThreads = cores - 1`).",
+      fault: "Read-only; segments are re-downloaded from Deep Storage onto surviving Historicals.",
+      href: "/design/historical",
+    },
+    middlemanager: {
+      name: "MiddleManager / Peon",
+      tier: "Data Server",
+      port: "8091, 8100–8199",
+      role: "Ingests real-time streams and batch jobs, serves un-committed real-time data, and pushes segments.",
+      scaling: "Scale `druid.worker.capacity` or use MiddleManager-less Kubernetes pod execution.",
+      fault: "Exactly-once Kafka/Kinesis offsets allow automatic task retry without data loss.",
+      href: "/design/middlemanager",
+    },
+    deepstorage: {
+      name: "Deep Storage",
+      tier: "External Dependency",
+      port: "S3 / GCS / Azure / HDFS",
+      role: "Durable source of truth for all immutable Druid segments and MSQ durable storage.",
+      scaling: "Managed object storage scales elastically to petabytes.",
+      fault: "Enables full cluster rebuild even if every Data server is lost.",
+      href: "/design/deep-storage",
+    },
+    metadata: {
+      name: "Metadata Store",
+      tier: "External Dependency",
+      port: "PostgreSQL / MySQL",
+      role: "Stores segment descriptors, load rules, supervisor offsets, and audit logs.",
+      scaling: "Standard HA primary/replica RDBMS.",
+      fault: "Existing queries on loaded segments survive brief metadata outages.",
+      href: "/design/metadata-storage",
+    },
+    zookeeper: {
+      name: "ZooKeeper",
+      tier: "External Dependency",
+      port: "2181",
+      role: "Service discovery, leader election, and internal cluster coordination.",
+      scaling: "3- or 5-node odd quorum.",
+      fault: "Survives minority node loss automatically.",
+      href: "/design/zookeeper",
+    },
+  };
+
+  const groups = [
+    { label: "Query Servers", ids: ["router", "broker"] },
+    { label: "Master Servers", ids: ["coordinator", "overlord"] },
+    { label: "Data Servers", ids: ["historical", "middlemanager"] },
+    { label: "External Dependencies", ids: ["deepstorage", "metadata", "zookeeper"] },
+  ];
+
+  const [flowKey, setFlowKey] = useState("query");
+  const [selected, setSelected] = useState("broker");
+
+  const flow = flows[flowKey];
+  const node = nodes[selected];
+
+  return (
+    <div className="not-prose my-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0B1220] p-5 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
+          {Object.entries(flows).map(([key, f]) => {
+            const active = key === flowKey;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setFlowKey(key);
+                  setSelected(f.active[0]);
+                }}
+                className={
+                  active
+                    ? "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#008ADC] text-white shadow-sm cursor-pointer border-0"
+                    : "px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-400 cursor-pointer"
+                }
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          Click any service node to inspect
+        </span>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 text-xs">
+        {flow.steps.map((step, idx) => (
+          <div key={step} className="flex items-center gap-1.5">
+            <span className="font-mono font-medium text-sky-700 dark:text-cyan-300 bg-sky-50 dark:bg-cyan-950/50 border border-sky-200/70 dark:border-cyan-500/25 px-2 py-0.5 rounded-md">
+              {step}
+            </span>
+            {idx < flow.steps.length - 1 && (
+              <span className="text-slate-400 dark:text-slate-500">→</span>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed m-0">
+        {flow.summary}
+      </p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {groups.map((grp) => (
+          <div
+            key={grp.label}
+            className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-3 space-y-2"
+          >
+            <div className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              {grp.label}
+            </div>
+            <div className="grid gap-2">
+              {grp.ids.map((id) => {
+                const n = nodes[id];
+                const isSelected = selected === id;
+                const isInFlow = flow.active.includes(id);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setSelected(id)}
+                    className={
+                      isSelected
+                        ? "w-full text-left px-3 py-2 rounded-lg border-2 border-[#008ADC] dark:border-[#29E0FF] bg-sky-50/90 dark:bg-cyan-950/40 cursor-pointer transition-all"
+                        : isInFlow
+                        ? "w-full text-left px-3 py-2 rounded-lg border border-sky-300/80 dark:border-cyan-500/35 bg-sky-50/40 dark:bg-cyan-950/15 hover:border-sky-400 cursor-pointer transition-all"
+                        : "w-full text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 opacity-65 hover:opacity-100 cursor-pointer transition-all"
+                    }
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                        {n.name}
+                      </span>
+                      {isInFlow && (
+                        <span className="h-2 w-2 rounded-full bg-[#008ADC] dark:bg-[#29E0FF]" />
+                      )}
+                    </div>
+                    <div className="text-[10.5px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                      {n.port}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-xl border border-sky-200/80 dark:border-cyan-500/25 bg-white dark:bg-slate-950/80 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-semibold text-slate-950 dark:text-white">
+              {node.name}
+            </span>
+            <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-sky-100 dark:bg-cyan-950 text-sky-800 dark:text-cyan-300">
+              {node.tier}
+            </span>
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              {node.port}
+            </span>
+          </div>
+          <a
+            href={node.href}
+            className="text-xs font-medium text-[#008ADC] dark:text-[#29E0FF] hover:underline no-underline"
+          >
+            Read {node.name} docs →
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div className="rounded-lg bg-slate-50 dark:bg-slate-900/70 p-2.5">
+            <div className="font-semibold text-slate-700 dark:text-slate-200 mb-1">Primary role</div>
+            <div className="text-slate-600 dark:text-slate-400 leading-relaxed">{node.role}</div>
+          </div>
+          <div className="rounded-lg bg-slate-50 dark:bg-slate-900/70 p-2.5">
+            <div className="font-semibold text-slate-700 dark:text-slate-200 mb-1">Scaling profile</div>
+            <div className="text-slate-600 dark:text-slate-400 leading-relaxed">{node.scaling}</div>
+          </div>
+          <div className="rounded-lg bg-slate-50 dark:bg-slate-900/70 p-2.5">
+            <div className="font-semibold text-slate-700 dark:text-slate-200 mb-1">Fault isolation</div>
+            <div className="text-slate-600 dark:text-slate-400 leading-relaxed">{node.fault}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

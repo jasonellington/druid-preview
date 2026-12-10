@@ -1,0 +1,2070 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Apache Druid HTTP API",
+    "version": "latest",
+    "description": "HTTP APIs documented in the Apache Druid API reference. Generated from the HTTP API guides for this preview, for review by the Druid project; Druid does not publish an official OpenAPI spec."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8888",
+      "description": "Router in the local quickstart"
+    },
+    {
+      "url": "http://{routerIp}:{routerPort}",
+      "description": "Router service in your cluster (ROUTER_IP:ROUTER_PORT)",
+      "variables": {
+        "routerIp": {
+          "default": "ROUTER_IP"
+        },
+        "routerPort": {
+          "default": "8888"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "Druid SQL"
+    },
+    {
+      "name": "SQL-based ingestion"
+    },
+    {
+      "name": "JSON querying"
+    },
+    {
+      "name": "Tasks"
+    },
+    {
+      "name": "Supervisors"
+    },
+    {
+      "name": "Retention rules"
+    },
+    {
+      "name": "Data management"
+    },
+    {
+      "name": "Automatic compaction"
+    },
+    {
+      "name": "Lookups"
+    },
+    {
+      "name": "Service status"
+    },
+    {
+      "name": "Dynamic configuration"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Druid basic security (the druid-basic-security extension): your Druid user name and password. Clusters without an authenticator need no credentials."
+      }
+    }
+  },
+  "security": [
+    {},
+    {
+      "basicAuth": []
+    }
+  ],
+  "paths": {
+    "/druid/v2/sql": {
+      "post": {
+        "operationId": "post__druid_v2_sql_submit_a_query_1",
+        "tags": [
+          "Druid SQL"
+        ],
+        "summary": "Submit a query (Query from Historicals)",
+        "description": "Submits a SQL-based query in the JSON or text format request body. Returns a JSON object with the query results and optional metadata for the results. You can also use this endpoint to query [metadata tables](/querying/sql-metadata-tables).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/v2/sql/{sqlQueryId}": {
+      "delete": {
+        "operationId": "delete__druid_v2_sql__sqlqueryid__cancel_a_query_2",
+        "tags": [
+          "Druid SQL"
+        ],
+        "summary": "Cancel a query (Query from Historicals)",
+        "description": "Cancels a query on the Router or the Broker with the associated `sqlQueryId`. The `sqlQueryId` can be manually set when the query is submitted in the query context parameter, or if not set, Druid will generate one and return it in the response header when the query is successfully submitted. Note that Druid does not enforce a unique `sqlQueryId` in the query context. If you've set the same `sqlQueryId` for multiple queries, Druid cancels all requests with that query ID.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/v2/sql/statements": {
+      "post": {
+        "operationId": "post__druid_v2_sql_statements_submit_a_query_3",
+        "tags": [
+          "Druid SQL"
+        ],
+        "summary": "Submit a query (Query from deep storage)",
+        "description": "Submit a query for data stored in deep storage. Any data ingested into Druid is placed into deep storage. The query is contained in the \"query\" field in the JSON object within the request payload.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/v2/sql/statements/{queryId}": {
+      "get": {
+        "operationId": "get__druid_v2_sql_statements__queryid__get_query_status_4",
+        "tags": [
+          "Druid SQL"
+        ],
+        "summary": "Get query status",
+        "description": "Retrieves information about the query associated with the given query ID. The response matches the response from the POST API if the query is accepted or running and the execution mode is  `ASYNC`. In addition to the fields that this endpoint shares with `POST /sql/statements`, a completed query's status includes the following:",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete__druid_v2_sql_statements__queryid__cancel_a_query_6",
+        "tags": [
+          "Druid SQL"
+        ],
+        "summary": "Cancel a query (Query from deep storage)",
+        "description": "Cancels a running or accepted query.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/v2/sql/statements/{queryId}/results": {
+      "get": {
+        "operationId": "get__druid_v2_sql_statements__queryid__results_get_query_res_5",
+        "tags": [
+          "Druid SQL"
+        ],
+        "summary": "Get query results",
+        "description": "Retrieves results for completed queries. Results are separated into pages, so you can use the optional `page` parameter to refine the results you get. Druid returns information about the composition of each page and its page number (`id`). For information about pages, see [Get query status](#get-query-status).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/v2/sql/task": {
+      "post": {
+        "operationId": "post__druid_v2_sql_task_submit_a_query_7",
+        "tags": [
+          "SQL-based ingestion"
+        ],
+        "summary": "Submit a query",
+        "description": "Submit a query",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/task/{taskId}/status": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_task__taskid__status_get_task_status_19",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get task status",
+        "description": "Retrieves the status of a task given the task ID. It returns a JSON object with the task's status code, runner status, task type, datasource, and other relevant metadata.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/task/{taskId}/reports": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_task__taskid__reports_get_task_complet_22",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get task completion report",
+        "description": "Retrieves a [task completion report](/ingestion/tasks#task-reports) for a task. It returns a JSON object with information about the number of rows ingested, and any parse exceptions that Druid raised.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/task/{taskId}/shutdown": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_task__taskid__shutdown_shut_down_a_ta_24",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Shut down a task",
+        "description": "Shuts down a task if it not already complete. Returns a JSON object with the ID of the task that was shut down successfully.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/v2": {
+      "post": {
+        "operationId": "post__druid_v2_submit_a_query_11",
+        "tags": [
+          "JSON querying"
+        ],
+        "summary": "Submit a query",
+        "description": "Submit a query",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/v2/candidates": {
+      "post": {
+        "operationId": "post__druid_v2_candidates_get_segment_information_for_query_12",
+        "tags": [
+          "JSON querying"
+        ],
+        "summary": "Get segment information for query",
+        "description": "[ { \"version\": \"v1\", \"timestamp\": \"2022-01-01T00:00:00.000Z\", \"event\": { \"upvoteSum\": 8.0419541E7, \"upvoteToPostRatio\": 69.53014661762697, \"postCount\": 1156614, \"username\": \"miette\" } }",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/tasks": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_tasks_get_an_array_of_tasks_13",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get an array of tasks",
+        "description": "Retrieves an array of all tasks in the Druid cluster. Each task object includes information on its ID, status, associated datasource, and other metadata. For definitions of the response properties, see the [Tasks table](/querying/sql-metadata-tables#tasks-table).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/completeTasks": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_completetasks_get_an_array_of_complete_14",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get an array of complete tasks",
+        "description": "Retrieves an array of completed tasks in the Druid cluster. This is functionally equivalent to `/druid/indexer/v1/tasks?state=complete`. For definitions of the response properties, see the [Tasks table](/querying/sql-metadata-tables#tasks-table).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/runningTasks": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_runningtasks_get_an_array_of_running_t_15",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get an array of running tasks",
+        "description": "Retrieves an array of running task objects in the Druid cluster. It is functionally equivalent to `/druid/indexer/v1/tasks?state=running`. For definitions of the response properties, see the [Tasks table](/querying/sql-metadata-tables#tasks-table).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/waitingTasks": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_waitingtasks_get_an_array_of_waiting_t_16",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get an array of waiting tasks",
+        "description": "Retrieves an array of waiting tasks in the Druid cluster. It is functionally equivalent to `/druid/indexer/v1/tasks?state=waiting`. For definitions of the response properties, see the [Tasks table](/querying/sql-metadata-tables#tasks-table).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/pendingTasks": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_pendingtasks_get_an_array_of_pending_t_17",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get an array of pending tasks",
+        "description": "Retrieves an array of pending tasks in the Druid cluster. It is functionally equivalent to `/druid/indexer/v1/tasks?state=pending`. For definitions of the response properties, see the [Tasks table](/querying/sql-metadata-tables#tasks-table).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/task/{taskId}": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_task__taskid__get_task_payload_18",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get task payload",
+        "description": "Retrieves the payload of a task given the task ID. It returns a JSON object with the task ID and payload that includes task configuration details and relevant specifications associated with the execution of the task.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/task/{taskId}/segments": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_task__taskid__segments_get_task_segmen_20",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get task segments",
+        "description": "This API is not supported anymore and always returns a 404 response. Use the metric `segment/added/bytes` instead to identify the segment IDs committed by a task. </Info>",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/task/{taskId}/log": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_task__taskid__log_get_task_log_21",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Get task log",
+        "description": "Retrieves the event log associated with a task. It returns a list of logged events during the lifecycle of the task. The endpoint is useful for providing information about the execution of the task, including any errors or warnings raised.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/task": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_task_submit_a_task_23",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Submit a task",
+        "description": "Submits a JSON-based ingestion spec or supervisor spec to the Overlord. It returns the task ID of the submitted task. For information on creating an ingestion spec, refer to the [ingestion spec reference](/ingestion/ingestion-spec).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/datasources/{datasource}/shutdownAllTasks": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_datasources__datasource__shutdownallt_25",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Shut down all tasks for a datasource",
+        "description": "Shuts down all tasks for a specified datasource. If successful, it returns a JSON object with the name of the datasource whose tasks are shut down.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/taskStatus": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_taskstatus_retrieve_status_objects_fo_26",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Retrieve status objects for tasks",
+        "description": "Retrieves list of task status objects for list of task ID strings in request body. It returns a set of JSON objects with the status, duration, location of each task, and any error messages.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/pendingSegments/{datasource}": {
+      "delete": {
+        "operationId": "delete__druid_indexer_v1_pendingsegments__datasource__clean__27",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "Clean up pending segments for a datasource",
+        "description": "Manually clean up pending segments table in metadata storage for `datasource`. It returns a JSON object response with `numDeleted` for the number of rows deleted from the pending segments table. This API is used by the `druid.coordinator.kill.pendingSegments.on` [Coordinator setting](/configuration/index#data-management) which automates this operation to perform periodically.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor_get_an_array_of_active_supe_28",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Get an array of active supervisor IDs",
+        "description": "Returns an array of strings representing the names of active supervisors. If there are no active supervisors, it returns an empty array.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor_create_or_update_a_supervi_37",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Create or update a supervisor",
+        "description": "Creates a new supervisor spec or updates an existing one with new configuration and schema information. When updating a supervisor spec, the datasource must remain the same as the previous supervisor.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor?full": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor_full_get_an_array_of_active_29",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Get an array of active supervisor objects",
+        "description": "Retrieves an array of active supervisor objects. If there are no active supervisors, it returns an empty array. For reference on the supervisor object properties, see the preceding [table](#supervisor-information).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor?state=true": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor_state_true_get_an_array_of__30",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Get an array of supervisor states",
+        "description": "Retrieves an array of objects representing active supervisors and their current state. If there are no active supervisors, it returns an empty array. For reference on the supervisor object properties, see the preceding [table](#supervisor-information).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor__supervisorid__get_supervis_31",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Get supervisor specification",
+        "description": "Retrieves the specification for a single supervisor. The returned specification includes the `dataSchema`, `ioConfig`, and `tuningConfig` objects.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/status": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor__supervisorid__status_get_s_32",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Get supervisor status",
+        "description": "Retrieves the current status report for a single supervisor. The report contains the state of the supervisor tasks and an array of recently thrown exceptions.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/health": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor__supervisorid__health_get_s_33",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Get supervisor health",
+        "description": "Retrieves the current health report for a single supervisor. The health of a supervisor is determined by the supervisor's `state` (as returned by the `/status` endpoint) and the `druid.supervisor.*` Overlord configuration thresholds.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/stats": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor__supervisorid__stats_respon_34",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Response schema",
+        "description": "The response is a nested map of task group IDs to task IDs to row stats:",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/history": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor_history_get_audit_history_f_35",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Get audit history for all supervisors",
+        "description": "Retrieves an audit history of specs for all supervisors.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/history": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_supervisor__supervisorid__history_get__36",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Get audit history for a specific supervisor",
+        "description": "Retrieves an audit history of specs for a single supervisor.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/suspend": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor__supervisorid__suspend_sus_38",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Suspend a running supervisor",
+        "description": "Suspends a single running supervisor. Returns the updated supervisor spec, where the `suspended` property is set to `true`. The suspended supervisor continues to emit logs and metrics. Indexing tasks remain suspended until you [resume the supervisor](#resume-a-supervisor).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/suspendAll": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor_suspendall_suspend_all_sup_39",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Suspend all supervisors",
+        "description": "Suspends all supervisors. Note that this endpoint returns an HTTP `200 Success` code message even if there are no supervisors or running supervisors to suspend.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/resume": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor__supervisorid__resume_resu_40",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Resume a supervisor",
+        "description": "Resumes indexing tasks for a supervisor. Returns an updated supervisor spec with the `suspended` property set to `false`.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/resumeAll": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor_resumeall_resume_all_super_41",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Resume all supervisors",
+        "description": "Resumes all supervisors. Note that this endpoint returns an HTTP `200 Success` code even if there are no supervisors or suspended supervisors to resume.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/reset": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor__supervisorid__reset_reset_42",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Reset a supervisor",
+        "description": "The supervisor must be running for this endpoint to be available.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/resetOffsets": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor__supervisorid__resetoffset_43",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Reset offsets for a supervisor",
+        "description": "The supervisor must be running for this endpoint to be available.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/resetToLatestAndBackfill": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor__supervisorid__resettolate_44",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Reset offsets to latest and start a backfill supervisor",
+        "description": "This endpoint is supported for Apache Kafka and RabbitMQ Stream supervisors. Amazon Kinesis is not supported yet.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/terminate": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor__supervisorid__terminate_t_45",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Terminate a supervisor",
+        "description": "Terminates a supervisor and its associated indexing tasks, triggering the publishing of their segments. When you terminate a supervisor, Druid places a tombstone marker in the metadata store to prevent reloading on restart.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/terminateAll": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor_terminateall_terminate_all_46",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Terminate all supervisors",
+        "description": "Terminates all supervisors. Terminated supervisors still exist in the metadata store and their history can be retrieved. Note that this endpoint returns an HTTP `200 Success` code even if there are no supervisors or running supervisors to terminate.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/taskGroups/handoff": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor__supervisorid__taskgroups__47",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Handoff task groups for a supervisor early",
+        "description": "Trigger handoff for specified task groups of a supervisor early. This is a best effort API and makes no guarantees of handoff execution.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/supervisor/{supervisorId}/shutdown": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_supervisor__supervisorid__shutdown_sh_48",
+        "tags": [
+          "Supervisors"
+        ],
+        "summary": "Shut down a supervisor",
+        "description": "Shuts down a supervisor. This endpoint is deprecated and will be removed in future releases. Use the equivalent [terminate](#terminate-a-supervisor) endpoint instead.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/rules/{dataSource}": {
+      "post": {
+        "operationId": "post__druid_coordinator_v1_rules__datasource__update_retenti_49",
+        "tags": [
+          "Retention rules"
+        ],
+        "summary": "Update retention rules for a datasource",
+        "description": "Update retention rules for a datasource",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "get": {
+        "operationId": "get__druid_coordinator_v1_rules__datasource__get_an_array_of_52",
+        "tags": [
+          "Retention rules"
+        ],
+        "summary": "Get an array of retention rules for a datasource",
+        "description": "The endpoint supports a set of optional header parameters to populate the `author` and `comment` fields in the `auditInfo` property for audit history.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/rules/_default": {
+      "post": {
+        "operationId": "post__druid_coordinator_v1_rules__default_update_default_ret_50",
+        "tags": [
+          "Retention rules"
+        ],
+        "summary": "Update default retention rules for all datasources",
+        "description": "The endpoint supports a set of optional header parameters to populate the `author` and `comment` fields in the `auditInfo` property for audit history.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/rules": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_rules_get_an_array_of_all_retentio_51",
+        "tags": [
+          "Retention rules"
+        ],
+        "summary": "Get an array of all retention rules",
+        "description": "The endpoint supports a set of optional header parameters to populate the `author` and `comment` fields in the `auditInfo` property for audit history.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/rules/history": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_rules_history_get_audit_history_fo_53",
+        "tags": [
+          "Retention rules"
+        ],
+        "summary": "Get audit history for all datasources",
+        "description": "The endpoint supports a set of optional header parameters to populate the `author` and `comment` fields in the `auditInfo` property for audit history.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/datasources/{datasource}/segments/{segmentId}": {
+      "delete": {
+        "operationId": "delete__druid_indexer_v1_datasources__datasource__segments___54",
+        "tags": [
+          "Data management"
+        ],
+        "summary": "Mark a single segment unused",
+        "description": "Marks the state of a segment as unused, using the segment ID. This is a \"soft delete\" of the segment from Historicals. To undo this action, [mark the segment used](#mark-a-single-segment-as-used).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__druid_indexer_v1_datasources__datasource__segments__se_55",
+        "tags": [
+          "Data management"
+        ],
+        "summary": "Mark a single segment as used",
+        "description": "Marks the state of a segment as used, using the segment ID.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/datasources/{datasource}/markUnused": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_datasources__datasource__markunused_m_56",
+        "tags": [
+          "Data management"
+        ],
+        "summary": "Mark a group of segments unused",
+        "description": "Marks the state of a group of segments as unused, using an array of segment IDs or an interval. Pass the array of segment IDs or interval as a JSON object in the request body.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/datasources/{datasource}/markUsed": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_datasources__datasource__markused_mar_57",
+        "tags": [
+          "Data management"
+        ],
+        "summary": "Mark a group of segments used",
+        "description": "Marks the state of a group of segments as used, using an array of segment IDs or an interval. Pass the array of segment IDs or interval as a JSON object in the request body.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/datasources/{datasource}": {
+      "delete": {
+        "operationId": "delete__druid_indexer_v1_datasources__datasource__mark_all_s_58",
+        "tags": [
+          "Data management"
+        ],
+        "summary": "Mark all segments unused",
+        "description": "Marks the state of all segments of a datasource as unused. This action performs a \"soft delete\" of the segments from Historicals.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__druid_indexer_v1_datasources__datasource__mark_all_non_59",
+        "tags": [
+          "Data management"
+        ],
+        "summary": "Mark all non-overshadowed segments used",
+        "description": "Marks the state of all unused segments of a datasource as used given that they are not already overshadowed by other segments. The endpoint returns the number of changed segments.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/datasources/{datasource}/intervals/{interval}": {
+      "delete": {
+        "operationId": "delete__druid_coordinator_v1_datasources__datasource__interv_60",
+        "tags": [
+          "Data management"
+        ],
+        "summary": "Permanently delete segments",
+        "description": "The DELETE endpoint sends a [kill task](/ingestion/tasks) for a given interval and datasource. The interval value is an ISO 8601 string delimited by `_`. This request permanently deletes all metadata for unused segments and removes them from deep storage.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/config/compaction": {
+      "post": {
+        "operationId": "post__druid_coordinator_v1_config_compaction_create_or_updat_61",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Create or update automatic compaction configuration",
+        "description": "Creates or updates the automatic compaction configuration for a datasource. Pass the automatic compaction as a JSON object in the request body.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "get": {
+        "operationId": "get__druid_coordinator_v1_config_compaction_get_all_automati_64",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get all automatic compaction configurations",
+        "description": "Retrieves all automatic compaction configurations. Returns a `compactionConfigs` object containing the active automatic compaction configurations of all datasources.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/config/compaction/{dataSource}": {
+      "delete": {
+        "operationId": "delete__druid_coordinator_v1_config_compaction__datasource___62",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Remove automatic compaction configuration",
+        "description": "Removes the automatic compaction configuration for a datasource. This updates the compaction status of the datasource to \"Not enabled.\"",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "get": {
+        "operationId": "get__druid_coordinator_v1_config_compaction__datasource__get_65",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get automatic compaction configuration",
+        "description": "Retrieves the automatic compaction configuration for a datasource.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/config/compaction/taskslots": {
+      "post": {
+        "operationId": "post__druid_coordinator_v1_config_compaction_taskslots_updat_63",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Update capacity for compaction tasks",
+        "description": "This API is now deprecated. Use [Update cluster-level compaction config](#update-cluster-level-compaction-config) instead. </Info>",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/config/compaction/{dataSource}/history": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_config_compaction__datasource__his_66",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get automatic compaction configuration history",
+        "description": "Retrieves the history of the automatic compaction configuration for a datasource. Returns an empty list if the  datasource does not exist or there is no compaction history for the datasource.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/compaction/progress?dataSource={dataSource}": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_compaction_progress_datasource__da_67",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get segments awaiting compaction",
+        "description": "Returns the total size of segments awaiting compaction for a given datasource. Returns a 404 response if a datasource does not have automatic compaction enabled.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/compaction/status": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_compaction_status_compaction_statu_68",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Compaction status response",
+        "description": "The `latestStatus` object has the following properties: * `dataSource`: Name of the datasource for this status information. * `scheduleStatus`: Automatic compaction scheduling status. Possible values are `NOT_ENABLED` and `RUNNING`. Returns `RUNNING ` if the datasource has an active automatic compaction configuration submitted. Otherwise, returns `NOT_ENABLED`. * `bytesAwaitingCompaction`: Total bytes of this datasource waiting to be compacted by the automatic compaction (only consider intervals/segments that are eligible for automatic compaction). * `bytesCompacted`: Total bytes of this datasource that are already compacted with the spec set in the automatic compaction configuration. * `bytesSkipped`: Total bytes of this datasource that are skipped (not eligible for automatic compaction) by the automatic compaction. * `segmentCountAwaitingCompaction`: Total number of segments of this datasource waiting to be compacted by the automatic compaction (only consider intervals/segments that are eligible for automatic compaction). * `segmentCountCompacted`: Total number of segments of this datasource that are already compacted with the spec set in the automatic compaction configuration. * `segmentCountSkipped`: Total number of segments of this datasource that are skipped (not eligible for automatic compaction) by the automatic compaction. * `intervalCountAwaitingCompaction`: Total number of intervals of this datasource waiting to be compacted by the automatic compaction (only consid",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/compaction/config/cluster": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_compaction_config_cluster_compaction__69",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Compaction policy `fixedIntervalOrder`",
+        "description": "This policy specifies the datasources and intervals eligible for compaction and their order. It is primarily used for integration tests.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "get": {
+        "operationId": "get__druid_indexer_v1_compaction_config_cluster_get_cluster__70",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get cluster-level compaction config",
+        "description": "Retrieves cluster-level configuration for compaction tasks which applies to all datasources, unless explicitly overridden in the datasource compaction config. This includes all the fields listed in [Update cluster-level compaction config](#update-cluster-level-compaction-config).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/compaction/config/datasources": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_compaction_config_datasources_get_auto_71",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get automatic compaction configurations for all datasources",
+        "description": "Retrieves all datasource compaction configurations.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/compaction/config/datasources/{dataSource}": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_compaction_config_datasources__datasou_72",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get automatic compaction configuration for a datasource",
+        "description": "Retrieves the automatic compaction configuration for a datasource.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete__druid_indexer_v1_compaction_config_datasources__data_74",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Delete automatic compaction configuration for a datasource",
+        "description": "Removes the automatic compaction configuration for a datasource. This updates the compaction status of the datasource to \"Not enabled.\"",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/compaction/config/datasources/wikipedia_hour": {
+      "post": {
+        "operationId": "post__druid_indexer_v1_compaction_config_datasources_wikiped_73",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Create or update automatic compaction configuration for a datasource",
+        "description": "Creates or updates the automatic compaction configuration for a datasource. Pass the automatic compaction as a JSON object in the request body.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/compaction/status/datasources": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_compaction_status_datasources_get_comp_75",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get compaction status for all datasources",
+        "description": "Retrieves an array of `latestStatus` objects representing the status and statistics from the latest automatic compaction run for all the datasources to which the user has read access. The response payload is in the same format as [Compaction status response](#compaction-status-response).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/compaction/status/datasources/{dataSource}": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_compaction_status_datasources__datasou_76",
+        "tags": [
+          "Automatic compaction"
+        ],
+        "summary": "Get compaction status for a single datasource",
+        "description": "Retrieves the latest status from the latest automatic compaction run for a datasource. The response payload is in the same format as [Compaction status response](#compaction-status-response) with zero or one entry.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/lookups/status": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_lookups_status_list_load_status_of_77",
+        "tags": [
+          "Lookups"
+        ],
+        "summary": "List load status of all lookups",
+        "description": "List load status of all lookups",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/lookups/status/{tier}": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_lookups_status__tier__list_load_st_78",
+        "tags": [
+          "Lookups"
+        ],
+        "summary": "List load status of lookups in a tier",
+        "description": "List load status of lookups in a tier",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/lookups/status/{tier}/{lookup}": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_lookups_status__tier___lookup__lis_79",
+        "tags": [
+          "Lookups"
+        ],
+        "summary": "List load status of single lookup",
+        "description": "List load status of single lookup",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/lookups/nodeStatus": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_lookups_nodestatus_list_lookup_sta_80",
+        "tags": [
+          "Lookups"
+        ],
+        "summary": "List lookup state of all processes",
+        "description": "List lookup state of all processes",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/lookups/nodeStatus/{tier}": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_lookups_nodestatus__tier__list_loo_81",
+        "tags": [
+          "Lookups"
+        ],
+        "summary": "List lookup state of processes in a tier",
+        "description": "List lookup state of processes in a tier",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/lookups/nodeStatus/{tier}/{host:port}": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_lookups_nodestatus__tier___host_po_82",
+        "tags": [
+          "Lookups"
+        ],
+        "summary": "List lookup state of single process",
+        "description": "List lookup state of single process",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/status": {
+      "get": {
+        "operationId": "get__status_get_service_information_83",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get service information",
+        "description": "Retrieves the Druid version, loaded extensions, memory used, total memory, and other useful information about the individual service.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/status/health": {
+      "get": {
+        "operationId": "get__status_health_get_service_health_84",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get service health",
+        "description": "Retrieves the online status of the individual Druid service. It is a simple health check to determine if the service is running and accessible. If online, it will always return a boolean `true` value, indicating that the service can receive API calls. This endpoint is suitable for automated health checks.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/status/properties": {
+      "get": {
+        "operationId": "get__status_properties_get_configuration_properties_85",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get configuration properties",
+        "description": "Retrieves the current configuration properties of the individual service queried.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/status/selfDiscovered/status": {
+      "get": {
+        "operationId": "get__status_selfdiscovered_status_get_node_discovery_status__86",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get node discovery status and cluster integration confirmation",
+        "description": "Retrieves a JSON map of the form `{\"selfDiscovered\": true/false}`, indicating whether the node has received a confirmation from the central node discovery mechanism (currently ZooKeeper) of the Druid cluster that the node has been added to the cluster.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/status/selfDiscovered": {
+      "get": {
+        "operationId": "get__status_selfdiscovered_get_node_self_discovery_status_87",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get node self-discovery status",
+        "description": "Returns an HTTP status code to indicate node discovery within the Druid cluster. This endpoint is similar to the `status/selfDiscovered/status` endpoint, but relies on HTTP status codes alone. Use this endpoint for monitoring checks that are unable to examine the response body. For example, AWS load balancer health checks.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/leader": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_leader_get_coordinator_leader_addr_88",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Coordinator leader address",
+        "description": "Retrieves the address of the current leader Coordinator of the cluster. If any request is sent to a non-leader Coordinator, the request is automatically redirected to the leader Coordinator.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/isLeader": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_isleader_get_coordinator_leader_st_89",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Coordinator leader status",
+        "description": "Retrieves a JSON object with a `leader` key. Returns `true` if this server is the current leader Coordinator of the cluster. To get the individual address of the leader Coordinator node, see the [leader endpoint](#get-coordinator-leader-address).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/config/cloneStatus": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_config_clonestatus_get_historical__90",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Historical Cloning Status",
+        "description": "Retrieves the current status of Historical cloning from the Coordinator.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/replication/status": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_replication_status_get_historical__91",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Historical replication status",
+        "description": "Retrieves the replication status of the segments that are loaded on a Historical. A segment is fully replicated if other Historicals have at least `minReplicas` loaded replicas of the segment. The replica on the given Historical does not count. A replica in a drop queue does not count.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/config/syncedBrokers": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_config_syncedbrokers_get_broker_dy_92",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Broker dynamic configuration view",
+        "description": "Retrieves the list of Brokers which have an up-to-date view of Coordinator dynamic configuration.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/leader": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_leader_get_overlord_leader_address_93",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Overlord leader address",
+        "description": "Retrieves the address of the current leader Overlord of the cluster. In a cluster of multiple Overlords, only one Overlord assumes the leading role, while the remaining Overlords remain on standby.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/isLeader": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_isleader_get_overlord_leader_status_94",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Overlord leader status",
+        "description": "Retrieves a JSON object with a `leader` property. The value can be `true` or `false`, indicating if this server is the current leader Overlord of the cluster. To get the individual address of the leader Overlord node, see the [leader endpoint](#get-overlord-leader-address).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/worker/v1/enabled": {
+      "get": {
+        "operationId": "get__druid_worker_v1_enabled_get_middle_manager_state_status_95",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Middle Manager state status",
+        "description": "Retrieves the enabled state of the Middle Manager process. Returns JSON object keyed by the combined `druid.host` and `druid.port` with a boolean `true` or `false` state as the value.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/worker/v1/tasks": {
+      "get": {
+        "operationId": "get__druid_worker_v1_tasks_get_active_tasks_96",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get active tasks",
+        "description": "Retrieves a list of active tasks being run on the Middle Manager. Returns JSON list of task ID strings. Note that for normal usage, you should use the `/druid/indexer/v1/tasks` [Tasks API](/api-reference/tasks-api) endpoint or one of the task state specific variants instead.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/worker/v1/task/{taskId}/log": {
+      "get": {
+        "operationId": "get__druid_worker_v1_task__taskid__log_get_task_log_97",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get task log",
+        "description": "Retrieves task log output stream by task ID. For normal usage, you should use the `/druid/indexer/v1/task/{taskId}/log` [Tasks API](/api-reference/tasks-api) endpoint instead.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/worker/v1/task/{taskId}/shutdown": {
+      "post": {
+        "operationId": "post__druid_worker_v1_task__taskid__shutdown_shut_down_runni_98",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Shut down running task",
+        "description": "Shuts down a running task by ID. For normal usage, you should use the `/druid/indexer/v1/task/{taskId}/shutdown` [Tasks API](/api-reference/tasks-api) endpoint instead.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/worker/v1/disable": {
+      "post": {
+        "operationId": "post__druid_worker_v1_disable_disable_middle_manager_99",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Disable Middle Manager",
+        "description": "Disables a Middle Manager, causing it to stop accepting new tasks but complete all existing tasks. Returns a JSON  object keyed by the combined `druid.host` and `druid.port`.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/worker/v1/enable": {
+      "post": {
+        "operationId": "post__druid_worker_v1_enable_enable_middle_manager_100",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Enable Middle Manager",
+        "description": "Enables a Middle Manager, allowing it to accept new tasks again if it was previously disabled. Returns a JSON object keyed by the combined `druid.host` and `druid.port`.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/historical/v1/loadstatus": {
+      "get": {
+        "operationId": "get__druid_historical_v1_loadstatus_get_segment_load_status_101",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get segment load status",
+        "description": "Retrieves a JSON object of the form `{\"cacheInitialized\":value}`, where value is either `true` or `false` indicating if all segments in the local cache have been loaded.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/historical/v1/readiness": {
+      "get": {
+        "operationId": "get__druid_historical_v1_readiness_get_segment_readiness_102",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get segment readiness",
+        "description": "Retrieves a status code to indicate if all segments in the local cache have been loaded. Similar to `/druid/historical/v1/loadstatus`, but instead of returning JSON with a flag, it returns status codes.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/broker/v1/loadstatus": {
+      "get": {
+        "operationId": "get__druid_broker_v1_loadstatus_get_broker_query_load_status_103",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Broker query load status",
+        "description": "Retrieves a flag indicating if the Broker knows about all segments in the cluster. Use this endpoint to know when a Broker service is ready to accept queries after a restart.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/broker/v1/readiness": {
+      "get": {
+        "operationId": "get__druid_broker_v1_readiness_get_broker_query_readiness_104",
+        "tags": [
+          "Service status"
+        ],
+        "summary": "Get Broker query readiness",
+        "description": "Retrieves a status code to indicate Broker readiness. Readiness signifies the Broker knows about all segments in the cluster and is ready to accept queries after a restart. Similar to `/druid/broker/v1/loadstatus`, but instead of returning a JSON, it returns status codes.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/config": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_config_get_dynamic_configuration_105",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Get dynamic configuration (Coordinator dynamic configuration)",
+        "description": "Retrieves the current Coordinator dynamic configuration. Returns a JSON object with the dynamic configuration properties.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__druid_coordinator_v1_config_update_dynamic_configurati_106",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Update dynamic configuration (Coordinator dynamic configuration)",
+        "description": "Submits a JSON-based dynamic configuration spec to the Coordinator. For information on the supported properties, see [Dynamic configuration](/configuration/index#dynamic-configuration).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/config/history": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_config_history_get_dynamic_configu_107",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Get dynamic configuration history (Coordinator dynamic configuration)",
+        "description": "Retrieves the history of changes to Coordinator dynamic configuration over an interval of time. Returns an empty array if there are no history records available.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/broker/config": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_broker_config_get_broker_dynamic_c_108",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Get broker dynamic configuration",
+        "description": "Retrieves the current Broker dynamic configuration. Returns a JSON object with the dynamic configuration properties.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__druid_coordinator_v1_broker_config_update_broker_dynam_109",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Update broker dynamic configuration",
+        "description": "Updates the Broker dynamic configuration.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/coordinator/v1/broker/config/history": {
+      "get": {
+        "operationId": "get__druid_coordinator_v1_broker_config_history_get_broker_d_110",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Get broker dynamic configuration history",
+        "description": "Retrieves the history of changes to Broker dynamic configuration over an interval of time. Returns an empty array if there are no history records available.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/worker": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_worker_get_dynamic_configuration_111",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Get dynamic configuration (Overlord dynamic configuration)",
+        "description": "Retrieves the current Overlord dynamic configuration. Returns a JSON object with the dynamic configuration properties. Returns an empty response body if there is no current Overlord dynamic configuration.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__druid_indexer_v1_worker_update_dynamic_configuration_112",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Update dynamic configuration (Overlord dynamic configuration)",
+        "description": "Submits a JSON-based dynamic configuration spec to the Overlord. For information on the supported properties, see [Overlord dynamic configuration](/configuration/index#overlord-dynamic-configuration).",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/worker/history": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_worker_history_get_dynamic_configurati_113",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Get dynamic configuration history (Overlord dynamic configuration)",
+        "description": "Retrieves the history of changes to Overlord dynamic configuration over an interval of time. Returns an empty array if there are no history records available.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/workers": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_workers_get_an_array_of_worker_nodes_i_114",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Get an array of worker nodes in the cluster",
+        "description": "Returns an array of all the worker nodes in the cluster along with its corresponding metadata.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/druid/indexer/v1/scaling": {
+      "get": {
+        "operationId": "get__druid_indexer_v1_scaling_get_scaling_events_115",
+        "tags": [
+          "Dynamic configuration"
+        ],
+        "summary": "Get scaling events",
+        "description": "Returns Overlord scaling events if autoscaling runners are in use. Returns an empty response body if there are no Overlord scaling events.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    }
+  }
+}

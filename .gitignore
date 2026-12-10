@@ -1,0 +1,6 @@
+mstack/
+mirror/
+config.json
+*_report.*
+br.txt
+br_redirects.json

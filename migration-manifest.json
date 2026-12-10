@@ -1,0 +1,2194 @@
+{
+  "source": "https://github.com/apache/druid",
+  "navigation": [],
+  "pages": [
+    {
+      "source_url": "https://druid.apache.org/docs/latest/misc/papers-and-talks",
+      "source_title": "Papers",
+      "normalized_path": "/misc/papers-and-talks",
+      "converted_file": "misc/papers-and-talks.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/projections",
+      "source_title": "Query projections",
+      "normalized_path": "/querying/projections",
+      "converted_file": "querying/projections.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/query-from-deep-storage",
+      "source_title": "Query from deep storage",
+      "normalized_path": "/querying/query-from-deep-storage",
+      "converted_file": "querying/query-from-deep-storage.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/multi-value-dimensions",
+      "source_title": "Multi-value dimensions",
+      "normalized_path": "/querying/multi-value-dimensions",
+      "converted_file": "querying/multi-value-dimensions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/scan-query",
+      "source_title": "Scan queries",
+      "normalized_path": "/querying/scan-query",
+      "converted_file": "querying/scan-query.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/lookups-cached-global",
+      "source_title": "Globally Cached Lookups",
+      "normalized_path": "/querying/lookups-cached-global",
+      "converted_file": "querying/lookups-cached-global.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-jdbc-avatica",
+      "source_title": "Avatica JDBC driver API",
+      "normalized_path": "/querying/sql-jdbc-avatica",
+      "converted_file": "querying/sql-jdbc-avatica.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/datasourcemetadataquery",
+      "source_title": "DatasourceMetadata queries",
+      "normalized_path": "/querying/datasourcemetadataquery",
+      "converted_file": "querying/datasourcemetadataquery.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/tips-good-queries",
+      "source_title": "Tips for writing good queries in Druid",
+      "normalized_path": "/querying/tips-good-queries",
+      "converted_file": "querying/tips-good-queries.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-data-types",
+      "source_title": "SQL data types",
+      "normalized_path": "/querying/sql-data-types",
+      "converted_file": "querying/sql-data-types.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-json-functions",
+      "source_title": "SQL JSON functions",
+      "normalized_path": "/querying/sql-json-functions",
+      "converted_file": "querying/sql-json-functions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-jdbc",
+      "source_title": "Druid JDBC driver",
+      "normalized_path": "/querying/sql-jdbc",
+      "converted_file": "querying/sql-jdbc.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/select-query",
+      "source_title": "Select queries",
+      "normalized_path": "/querying/select-query",
+      "converted_file": "querying/select-query.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/using-caching",
+      "source_title": "Using query caching",
+      "normalized_path": "/querying/using-caching",
+      "converted_file": "querying/using-caching.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/query-context-reference",
+      "source_title": "Query context reference",
+      "normalized_path": "/querying/query-context-reference",
+      "converted_file": "querying/query-context-reference.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-aggregations",
+      "source_title": "SQL aggregation functions",
+      "normalized_path": "/querying/sql-aggregations",
+      "converted_file": "querying/sql-aggregations.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/hll-old",
+      "source_title": "Cardinality/HyperUnique aggregators",
+      "normalized_path": "/querying/hll-old",
+      "converted_file": "querying/hll-old.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/caching",
+      "source_title": "Query caching",
+      "normalized_path": "/querying/caching",
+      "converted_file": "querying/caching.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/granularities",
+      "source_title": "Query granularities",
+      "normalized_path": "/querying/granularities",
+      "converted_file": "querying/granularities.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/lookups",
+      "source_title": "Lookups",
+      "normalized_path": "/querying/lookups",
+      "converted_file": "querying/lookups.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/query-context",
+      "source_title": "Set query context",
+      "normalized_path": "/querying/query-context",
+      "converted_file": "querying/query-context.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-multivalue-string-functions",
+      "source_title": "SQL multi-value string functions",
+      "normalized_path": "/querying/sql-multivalue-string-functions",
+      "converted_file": "querying/sql-multivalue-string-functions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/joins",
+      "source_title": "Joins",
+      "normalized_path": "/querying/joins",
+      "converted_file": "querying/joins.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/datasource",
+      "source_title": "Datasources",
+      "normalized_path": "/querying/datasource",
+      "converted_file": "querying/datasource.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-functions",
+      "source_title": "All Druid SQL functions",
+      "normalized_path": "/querying/sql-functions",
+      "converted_file": "querying/sql-functions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql",
+      "source_title": "Druid SQL overview",
+      "normalized_path": "/querying/sql",
+      "converted_file": "querying/sql.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/having",
+      "source_title": "Having filters (groupBy)",
+      "normalized_path": "/querying/having",
+      "converted_file": "querying/having.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/timeboundaryquery",
+      "source_title": "TimeBoundary queries",
+      "normalized_path": "/querying/timeboundaryquery",
+      "converted_file": "querying/timeboundaryquery.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/segmentmetadataquery",
+      "source_title": "SegmentMetadata queries",
+      "normalized_path": "/querying/segmentmetadataquery",
+      "converted_file": "querying/segmentmetadataquery.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/arrays",
+      "source_title": "Arrays",
+      "normalized_path": "/querying/arrays",
+      "converted_file": "querying/arrays.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sorting-orders",
+      "source_title": "String comparators",
+      "normalized_path": "/querying/sorting-orders",
+      "converted_file": "querying/sorting-orders.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-translation",
+      "source_title": "SQL query translation",
+      "normalized_path": "/querying/sql-translation",
+      "converted_file": "querying/sql-translation.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-window-functions",
+      "source_title": "Window functions",
+      "normalized_path": "/querying/sql-window-functions",
+      "converted_file": "querying/sql-window-functions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-query-context",
+      "source_title": "SQL query context",
+      "normalized_path": "/querying/sql-query-context",
+      "converted_file": "querying/sql-query-context.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/aggregations",
+      "source_title": "Aggregations",
+      "normalized_path": "/querying/aggregations",
+      "converted_file": "querying/aggregations.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/topnquery",
+      "source_title": "TopN queries",
+      "normalized_path": "/querying/topnquery",
+      "converted_file": "querying/topnquery.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/math-expr",
+      "source_title": "Expressions",
+      "normalized_path": "/querying/math-expr",
+      "converted_file": "querying/math-expr.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/post-aggregations",
+      "source_title": "Post-aggregations",
+      "normalized_path": "/querying/post-aggregations",
+      "converted_file": "querying/post-aggregations.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/vectorization",
+      "source_title": "Vectorization",
+      "normalized_path": "/querying/vectorization",
+      "converted_file": "querying/vectorization.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/nested-columns",
+      "source_title": "Nested columns",
+      "normalized_path": "/querying/nested-columns",
+      "converted_file": "querying/nested-columns.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/querying",
+      "source_title": "Native queries",
+      "normalized_path": "/querying/querying",
+      "converted_file": "querying/querying.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/groupbyquery",
+      "source_title": "GroupBy queries",
+      "normalized_path": "/querying/groupbyquery",
+      "converted_file": "querying/groupbyquery.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/virtual-columns",
+      "source_title": "Virtual columns",
+      "normalized_path": "/querying/virtual-columns",
+      "converted_file": "querying/virtual-columns.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-scalar",
+      "source_title": "SQL scalar functions",
+      "normalized_path": "/querying/sql-scalar",
+      "converted_file": "querying/sql-scalar.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/multitenancy",
+      "source_title": "Multitenancy considerations",
+      "normalized_path": "/querying/multitenancy",
+      "converted_file": "querying/multitenancy.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/limitspec",
+      "source_title": "Sorting and limiting (groupBy)",
+      "normalized_path": "/querying/limitspec",
+      "converted_file": "querying/limitspec.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/query-execution",
+      "source_title": "Query execution",
+      "normalized_path": "/querying/query-execution",
+      "converted_file": "querying/query-execution.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-array-functions",
+      "source_title": "SQL ARRAY functions",
+      "normalized_path": "/querying/sql-array-functions",
+      "converted_file": "querying/sql-array-functions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-metadata-tables",
+      "source_title": "SQL metadata tables",
+      "normalized_path": "/querying/sql-metadata-tables",
+      "converted_file": "querying/sql-metadata-tables.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/searchquery",
+      "source_title": "Search queries",
+      "normalized_path": "/querying/searchquery",
+      "converted_file": "querying/searchquery.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/topnmetricspec",
+      "source_title": "Sorting (topN)",
+      "normalized_path": "/querying/topnmetricspec",
+      "converted_file": "querying/topnmetricspec.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/timeseriesquery",
+      "source_title": "Timeseries queries",
+      "normalized_path": "/querying/timeseriesquery",
+      "converted_file": "querying/timeseriesquery.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/filters",
+      "source_title": "Query filters",
+      "normalized_path": "/querying/filters",
+      "converted_file": "querying/filters.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/geo",
+      "source_title": "Spatial filters",
+      "normalized_path": "/querying/geo",
+      "converted_file": "querying/geo.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/dimensionspecs",
+      "source_title": "Query dimensions",
+      "normalized_path": "/querying/dimensionspecs",
+      "converted_file": "querying/dimensionspecs.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/troubleshooting",
+      "source_title": "Troubleshooting query execution in Druid",
+      "normalized_path": "/querying/troubleshooting",
+      "converted_file": "querying/troubleshooting.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/dart",
+      "source_title": "SQL queries using the Dart engine",
+      "normalized_path": "/querying/dart",
+      "converted_file": "querying/dart.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/query-processing",
+      "source_title": "Query processing",
+      "normalized_path": "/querying/query-processing",
+      "converted_file": "querying/query-processing.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/sql-operators",
+      "source_title": "Druid SQL Operators",
+      "normalized_path": "/querying/sql-operators",
+      "converted_file": "querying/sql-operators.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/querying/kafka-extraction-namespace",
+      "source_title": "Apache Kafka Lookups",
+      "normalized_path": "/querying/kafka-extraction-namespace",
+      "converted_file": "querying/kafka-extraction-namespace.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/release-info/migr-subquery-limit",
+      "source_title": "Migration guide: Subquery limit",
+      "normalized_path": "/release-info/migr-subquery-limit",
+      "converted_file": "release-info/migr-subquery-limit.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/release-info/migr-ansi-sql-null",
+      "source_title": "Migration guide: SQL compliant mode",
+      "normalized_path": "/release-info/migr-ansi-sql-null",
+      "converted_file": "release-info/migr-ansi-sql-null.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/release-info/migration-guide",
+      "source_title": "Migration guides",
+      "normalized_path": "/release-info/migration-guide",
+      "converted_file": "release-info/migration-guide.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/release-info/release-notes",
+      "source_title": "Release notes",
+      "normalized_path": "/release-info/release-notes",
+      "converted_file": "release-info/release-notes.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/release-info/migr-front-coded-dict",
+      "source_title": "Migration guide: front-coded dictionaries",
+      "normalized_path": "/release-info/migr-front-coded-dict",
+      "converted_file": "release-info/migr-front-coded-dict.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/release-info/migr-mvd-array",
+      "source_title": "Migration guide: MVDs to arrays",
+      "normalized_path": "/release-info/migr-mvd-array",
+      "converted_file": "release-info/migr-mvd-array.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/release-info/upgrade-notes",
+      "source_title": "Upgrade notes",
+      "normalized_path": "/release-info/upgrade-notes",
+      "converted_file": "release-info/upgrade-notes.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-sql-null",
+      "source_title": "Null handling tutorial",
+      "normalized_path": "/tutorials/tutorial-sql-null",
+      "converted_file": "tutorials/tutorial-sql-null.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-jdbc",
+      "source_title": "Use the JDBC driver to query Druid",
+      "normalized_path": "/tutorials/tutorial-jdbc",
+      "converted_file": "tutorials/tutorial-jdbc.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-delete-data",
+      "source_title": "Tutorial: Deleting data",
+      "normalized_path": "/tutorials/tutorial-delete-data",
+      "converted_file": "tutorials/tutorial-delete-data.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-batch",
+      "source_title": "Load a file",
+      "normalized_path": "/tutorials/tutorial-batch",
+      "converted_file": "tutorials/tutorial-batch.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-msq-extern",
+      "source_title": "Load files with SQL-based ingestion",
+      "normalized_path": "/tutorials/tutorial-msq-extern",
+      "converted_file": "tutorials/tutorial-msq-extern.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/index",
+      "source_title": "Local quickstart",
+      "normalized_path": "/tutorials/index",
+      "converted_file": "tutorials/index.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-rollup",
+      "source_title": "Aggregate data with rollup",
+      "normalized_path": "/tutorials/tutorial-rollup",
+      "converted_file": "tutorials/tutorial-rollup.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-append-data",
+      "source_title": "Append data",
+      "normalized_path": "/tutorials/tutorial-append-data",
+      "converted_file": "tutorials/tutorial-append-data.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-sql-query-view",
+      "source_title": "Get to know Query view",
+      "normalized_path": "/tutorials/tutorial-sql-query-view",
+      "converted_file": "tutorials/tutorial-sql-query-view.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/docker",
+      "source_title": "Run with Docker",
+      "normalized_path": "/tutorials/docker",
+      "converted_file": "tutorials/docker.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-update-data",
+      "source_title": "Update data",
+      "normalized_path": "/tutorials/tutorial-update-data",
+      "converted_file": "tutorials/tutorial-update-data.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-kerberos-hadoop",
+      "source_title": "Configure Apache Druid to use Kerberized Apache Hadoop as deep storage",
+      "normalized_path": "/tutorials/tutorial-kerberos-hadoop",
+      "converted_file": "tutorials/tutorial-kerberos-hadoop.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-query-deep-storage",
+      "source_title": "Tutorial: Query from deep storage",
+      "normalized_path": "/tutorials/tutorial-query-deep-storage",
+      "converted_file": "tutorials/tutorial-query-deep-storage.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-extern",
+      "source_title": "Export query results",
+      "normalized_path": "/tutorials/tutorial-extern",
+      "converted_file": "tutorials/tutorial-extern.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-sketches-theta",
+      "source_title": "Approximations with Theta sketches",
+      "normalized_path": "/tutorials/tutorial-sketches-theta",
+      "converted_file": "tutorials/tutorial-sketches-theta.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-msq-convert-spec",
+      "source_title": "Convert an ingestion spec for SQL-based ingestion",
+      "normalized_path": "/tutorials/tutorial-msq-convert-spec",
+      "converted_file": "tutorials/tutorial-msq-convert-spec.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-ingestion-spec",
+      "source_title": "Write an ingestion spec",
+      "normalized_path": "/tutorials/tutorial-ingestion-spec",
+      "converted_file": "tutorials/tutorial-ingestion-spec.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-kafka",
+      "source_title": "Load streaming data from Apache Kafka",
+      "normalized_path": "/tutorials/tutorial-kafka",
+      "converted_file": "tutorials/tutorial-kafka.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-retention",
+      "source_title": "Configure data retention",
+      "normalized_path": "/tutorials/tutorial-retention",
+      "converted_file": "tutorials/tutorial-retention.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-transform",
+      "source_title": "Transform input data",
+      "normalized_path": "/tutorials/tutorial-transform",
+      "converted_file": "tutorials/tutorial-transform.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-latest-by",
+      "source_title": "Query for latest values",
+      "normalized_path": "/tutorials/tutorial-latest-by",
+      "converted_file": "tutorials/tutorial-latest-by.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-unnest-arrays",
+      "source_title": "Unnest arrays within a column",
+      "normalized_path": "/tutorials/tutorial-unnest-arrays",
+      "converted_file": "tutorials/tutorial-unnest-arrays.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/cluster",
+      "source_title": "Clustered deployment",
+      "normalized_path": "/tutorials/cluster",
+      "converted_file": "tutorials/cluster.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-batch-native",
+      "source_title": "Load data with native batch ingestion",
+      "normalized_path": "/tutorials/tutorial-batch-native",
+      "converted_file": "tutorials/tutorial-batch-native.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-query",
+      "source_title": "Query data",
+      "normalized_path": "/tutorials/tutorial-query",
+      "converted_file": "tutorials/tutorial-query.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/tutorials/tutorial-compaction",
+      "source_title": "Compact segments",
+      "normalized_path": "/tutorials/tutorial-compaction",
+      "converted_file": "tutorials/tutorial-compaction.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/data-management/compaction",
+      "source_title": "Compaction",
+      "normalized_path": "/data-management/compaction",
+      "converted_file": "data-management/compaction.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/data-management/manual-compaction",
+      "source_title": "Manual compaction",
+      "normalized_path": "/data-management/manual-compaction",
+      "converted_file": "data-management/manual-compaction.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/data-management/automatic-compaction",
+      "source_title": "Automatic compaction",
+      "normalized_path": "/data-management/automatic-compaction",
+      "converted_file": "data-management/automatic-compaction.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/data-management/index",
+      "source_title": "Data management",
+      "normalized_path": "/data-management/index",
+      "converted_file": "data-management/index.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/data-management/cascading-reindexing",
+      "source_title": "Cascading reindexing",
+      "normalized_path": "/data-management/cascading-reindexing",
+      "converted_file": "data-management/cascading-reindexing.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/data-management/schema-changes",
+      "source_title": "Schema changes",
+      "normalized_path": "/data-management/schema-changes",
+      "converted_file": "data-management/schema-changes.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/data-management/delete",
+      "source_title": "Data deletion",
+      "normalized_path": "/data-management/delete",
+      "converted_file": "data-management/delete.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/data-management/update",
+      "source_title": "Data updates",
+      "normalized_path": "/data-management/update",
+      "converted_file": "data-management/update.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/multi-stage-query/examples",
+      "source_title": "SQL-based ingestion query examples",
+      "normalized_path": "/multi-stage-query/examples",
+      "converted_file": "multi-stage-query/examples.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/multi-stage-query/index",
+      "source_title": "SQL-based ingestion",
+      "normalized_path": "/multi-stage-query/index",
+      "converted_file": "multi-stage-query/index.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/multi-stage-query/reference",
+      "source_title": "SQL-based ingestion reference",
+      "normalized_path": "/multi-stage-query/reference",
+      "converted_file": "multi-stage-query/reference.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/multi-stage-query/known-issues",
+      "source_title": "SQL-based ingestion known issues",
+      "normalized_path": "/multi-stage-query/known-issues",
+      "converted_file": "multi-stage-query/known-issues.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/multi-stage-query/security",
+      "source_title": "SQL-based ingestion security",
+      "normalized_path": "/multi-stage-query/security",
+      "converted_file": "multi-stage-query/security.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/multi-stage-query/concepts",
+      "source_title": "SQL-based ingestion concepts",
+      "normalized_path": "/multi-stage-query/concepts",
+      "converted_file": "multi-stage-query/concepts.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-spark",
+      "source_title": "Apache Druid vs Spark",
+      "normalized_path": "/comparisons/druid-vs-spark",
+      "converted_file": "comparisons/druid-vs-spark.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-sql-on-hadoop",
+      "source_title": "Apache Druid vs SQL-on-Hadoop",
+      "normalized_path": "/comparisons/druid-vs-sql-on-hadoop",
+      "converted_file": "comparisons/druid-vs-sql-on-hadoop.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-elasticsearch",
+      "source_title": "Apache Druid vs Elasticsearch",
+      "normalized_path": "/comparisons/druid-vs-elasticsearch",
+      "converted_file": "comparisons/druid-vs-elasticsearch.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-key-value",
+      "source_title": "Apache Druid vs. Key/Value Stores (HBase/Cassandra/OpenTSDB)",
+      "normalized_path": "/comparisons/druid-vs-key-value",
+      "converted_file": "comparisons/druid-vs-key-value.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-redshift",
+      "source_title": "Apache Druid vs Redshift",
+      "normalized_path": "/comparisons/druid-vs-redshift",
+      "converted_file": "comparisons/druid-vs-redshift.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-kudu",
+      "source_title": "Apache Druid vs Kudu",
+      "normalized_path": "/comparisons/druid-vs-kudu",
+      "converted_file": "comparisons/druid-vs-kudu.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/metadata-storage",
+      "source_title": "Metadata storage",
+      "normalized_path": "/design/metadata-storage",
+      "converted_file": "design/metadata-storage.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/indexing-service",
+      "source_title": "Indexing Service",
+      "normalized_path": "/design/indexing-service",
+      "converted_file": "design/indexing-service.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/overlord",
+      "source_title": "Overlord service",
+      "normalized_path": "/design/overlord",
+      "converted_file": "design/overlord.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/coordinator",
+      "source_title": "Coordinator service",
+      "normalized_path": "/design/coordinator",
+      "converted_file": "design/coordinator.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/broker",
+      "source_title": "Broker service",
+      "normalized_path": "/design/broker",
+      "converted_file": "design/broker.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/middlemanager",
+      "source_title": "Middle Manager service",
+      "normalized_path": "/design/middlemanager",
+      "converted_file": "design/middlemanager.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/index",
+      "source_title": "Introduction to Apache Druid",
+      "normalized_path": "/design/index",
+      "converted_file": "design/index.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/peons",
+      "source_title": "Peon service",
+      "normalized_path": "/design/peons",
+      "converted_file": "design/peons.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/router",
+      "source_title": "Router service",
+      "normalized_path": "/design/router",
+      "converted_file": "design/router.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/architecture",
+      "source_title": "Architecture",
+      "normalized_path": "/design/architecture",
+      "converted_file": "design/architecture.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/zookeeper",
+      "source_title": "ZooKeeper",
+      "normalized_path": "/design/zookeeper",
+      "converted_file": "design/zookeeper.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/indexer",
+      "source_title": "Indexer service",
+      "normalized_path": "/design/indexer",
+      "converted_file": "design/indexer.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/storage",
+      "source_title": "Storage overview",
+      "normalized_path": "/design/storage",
+      "converted_file": "design/storage.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/segments",
+      "source_title": "Segments",
+      "normalized_path": "/design/segments",
+      "converted_file": "design/segments.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/deep-storage",
+      "source_title": "Deep storage",
+      "normalized_path": "/design/deep-storage",
+      "converted_file": "design/deep-storage.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/historical",
+      "source_title": "Historical service",
+      "normalized_path": "/design/historical",
+      "converted_file": "design/historical.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/docs-contribute",
+      "source_title": "Contribute to Druid docs",
+      "normalized_path": "/development/docs-contribute",
+      "converted_file": "development/docs-contribute.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/versioning",
+      "source_title": "Versioning",
+      "normalized_path": "/development/versioning",
+      "converted_file": "development/versioning.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/overview",
+      "source_title": "Developing on Apache Druid",
+      "normalized_path": "/development/overview",
+      "converted_file": "development/overview.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/build",
+      "source_title": "Build from source",
+      "normalized_path": "/development/build",
+      "converted_file": "development/build.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/modules",
+      "source_title": "Creating extensions",
+      "normalized_path": "/development/modules",
+      "converted_file": "development/modules.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/javascript",
+      "source_title": "JavaScript programming guide",
+      "normalized_path": "/development/javascript",
+      "converted_file": "development/javascript.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/experimental",
+      "source_title": "Experimental features",
+      "normalized_path": "/development/experimental",
+      "converted_file": "development/experimental.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/metadata-migration",
+      "source_title": "Metadata Migration",
+      "normalized_path": "/operations/metadata-migration",
+      "converted_file": "operations/metadata-migration.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/java",
+      "source_title": "Java runtime",
+      "normalized_path": "/operations/java",
+      "converted_file": "operations/java.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/security-overview",
+      "source_title": "Security overview",
+      "normalized_path": "/operations/security-overview",
+      "converted_file": "operations/security-overview.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/deep-storage-migration",
+      "source_title": "Deep storage migration",
+      "normalized_path": "/operations/deep-storage-migration",
+      "converted_file": "operations/deep-storage-migration.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/dump-segment",
+      "source_title": "dump-segment tool",
+      "normalized_path": "/operations/dump-segment",
+      "converted_file": "operations/dump-segment.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/password-provider",
+      "source_title": "Password providers",
+      "normalized_path": "/operations/password-provider",
+      "converted_file": "operations/password-provider.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/kubernetes",
+      "source_title": "kubernetes",
+      "normalized_path": "/operations/kubernetes",
+      "converted_file": "operations/kubernetes.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/migrate-from-firehose-ingestion",
+      "source_title": "Migrate from firehose to input source ingestion (legacy)",
+      "normalized_path": "/operations/migrate-from-firehose-ingestion",
+      "converted_file": "operations/migrate-from-firehose-ingestion.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/alerts",
+      "source_title": "Alerts",
+      "normalized_path": "/operations/alerts",
+      "converted_file": "operations/alerts.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/high-availability",
+      "source_title": "High availability",
+      "normalized_path": "/operations/high-availability",
+      "converted_file": "operations/high-availability.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/auth-ldap",
+      "source_title": "Configure LDAP authentication",
+      "normalized_path": "/operations/auth-ldap",
+      "converted_file": "operations/auth-ldap.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/auth",
+      "source_title": "Authentication and Authorization",
+      "normalized_path": "/operations/auth",
+      "converted_file": "operations/auth.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/metrics",
+      "source_title": "Metrics",
+      "normalized_path": "/operations/metrics",
+      "converted_file": "operations/metrics.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/durable-storage",
+      "source_title": "Durable storage for the multi-stage query engine",
+      "normalized_path": "/operations/durable-storage",
+      "converted_file": "operations/durable-storage.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/export-metadata",
+      "source_title": "Export Metadata Tool",
+      "normalized_path": "/operations/export-metadata",
+      "converted_file": "operations/export-metadata.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/tls-support",
+      "source_title": "TLS support",
+      "normalized_path": "/operations/tls-support",
+      "converted_file": "operations/tls-support.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/clean-metadata-store",
+      "source_title": "Automated cleanup for metadata records",
+      "normalized_path": "/operations/clean-metadata-store",
+      "converted_file": "operations/clean-metadata-store.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/insert-segment-to-db",
+      "source_title": "insert-segment-to-db tool",
+      "normalized_path": "/operations/insert-segment-to-db",
+      "converted_file": "operations/insert-segment-to-db.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/mixed-workloads",
+      "source_title": "Configure Druid for mixed workloads",
+      "normalized_path": "/operations/mixed-workloads",
+      "converted_file": "operations/mixed-workloads.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/rule-configuration",
+      "source_title": "Using rules to drop and retain data",
+      "normalized_path": "/operations/rule-configuration",
+      "converted_file": "operations/rule-configuration.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/security-user-auth",
+      "source_title": "User authentication and authorization",
+      "normalized_path": "/operations/security-user-auth",
+      "converted_file": "operations/security-user-auth.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/reset-cluster",
+      "source_title": "reset-cluster tool",
+      "normalized_path": "/operations/reset-cluster",
+      "converted_file": "operations/reset-cluster.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/http-compression",
+      "source_title": "HTTP compression",
+      "normalized_path": "/operations/http-compression",
+      "converted_file": "operations/http-compression.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/request-logging",
+      "source_title": "Request logging",
+      "normalized_path": "/operations/request-logging",
+      "converted_file": "operations/request-logging.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/single-server",
+      "source_title": "Single server deployment",
+      "normalized_path": "/operations/single-server",
+      "converted_file": "operations/single-server.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/web-console",
+      "source_title": "Web console",
+      "normalized_path": "/operations/web-console",
+      "converted_file": "operations/web-console.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/basic-cluster-tuning",
+      "source_title": "Basic cluster tuning",
+      "normalized_path": "/operations/basic-cluster-tuning",
+      "converted_file": "operations/basic-cluster-tuning.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/segment-optimization",
+      "source_title": "Segment size optimization",
+      "normalized_path": "/operations/segment-optimization",
+      "converted_file": "operations/segment-optimization.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/dynamic-config-provider",
+      "source_title": "Dynamic Config Providers",
+      "normalized_path": "/operations/dynamic-config-provider",
+      "converted_file": "operations/dynamic-config-provider.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/rolling-updates",
+      "source_title": "Rolling updates",
+      "normalized_path": "/operations/rolling-updates",
+      "converted_file": "operations/rolling-updates.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/operations/pull-deps",
+      "source_title": "pull-deps tool",
+      "normalized_path": "/operations/pull-deps",
+      "converted_file": "operations/pull-deps.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/configuration/human-readable-byte",
+      "source_title": "Human-readable Byte Configuration Reference",
+      "normalized_path": "/configuration/human-readable-byte",
+      "converted_file": "configuration/human-readable-byte.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/configuration/extensions",
+      "source_title": "Extensions",
+      "normalized_path": "/configuration/extensions",
+      "converted_file": "configuration/extensions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/configuration/index",
+      "source_title": "Configuration reference",
+      "normalized_path": "/configuration/index",
+      "converted_file": "configuration/index.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/configuration/logging",
+      "source_title": "Logging",
+      "normalized_path": "/configuration/logging",
+      "converted_file": "configuration/logging.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/configuration/human-readable-duration",
+      "source_title": "Human-readable Duration Configuration Reference",
+      "normalized_path": "/configuration/human-readable-duration",
+      "converted_file": "configuration/human-readable-duration.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/supervisor-api",
+      "source_title": "Supervisor API",
+      "normalized_path": "/api-reference/supervisor-api",
+      "converted_file": "api-reference/supervisor-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/json-querying-api",
+      "source_title": "JSON querying API",
+      "normalized_path": "/api-reference/json-querying-api",
+      "converted_file": "api-reference/json-querying-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/api-reference",
+      "source_title": "API reference",
+      "normalized_path": "/api-reference/api-reference",
+      "converted_file": "api-reference/api-reference.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/dynamic-configuration-api",
+      "source_title": "Dynamic configuration API",
+      "normalized_path": "/api-reference/dynamic-configuration-api",
+      "converted_file": "api-reference/dynamic-configuration-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/sql-api",
+      "source_title": "Druid SQL API",
+      "normalized_path": "/api-reference/sql-api",
+      "converted_file": "api-reference/sql-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/tasks-api",
+      "source_title": "Tasks API",
+      "normalized_path": "/api-reference/tasks-api",
+      "converted_file": "api-reference/tasks-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/sql-ingestion-api",
+      "source_title": "SQL-based ingestion API",
+      "normalized_path": "/api-reference/sql-ingestion-api",
+      "converted_file": "api-reference/sql-ingestion-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/lookups-api",
+      "source_title": "Lookups API",
+      "normalized_path": "/api-reference/lookups-api",
+      "converted_file": "api-reference/lookups-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/legacy-metadata-api",
+      "source_title": "Legacy metadata API",
+      "normalized_path": "/api-reference/legacy-metadata-api",
+      "converted_file": "api-reference/legacy-metadata-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/retention-rules-api",
+      "source_title": "Retention rules API",
+      "normalized_path": "/api-reference/retention-rules-api",
+      "converted_file": "api-reference/retention-rules-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/service-status-api",
+      "source_title": "Service status API",
+      "normalized_path": "/api-reference/service-status-api",
+      "converted_file": "api-reference/service-status-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/data-management-api",
+      "source_title": "Data management API",
+      "normalized_path": "/api-reference/data-management-api",
+      "converted_file": "api-reference/data-management-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/api-reference/automatic-compaction-api",
+      "source_title": "Automatic compaction API",
+      "normalized_path": "/api-reference/automatic-compaction-api",
+      "converted_file": "api-reference/automatic-compaction-api.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/hadoop",
+      "source_title": "Hadoop-based ingestion",
+      "normalized_path": "/ingestion/hadoop",
+      "converted_file": "ingestion/hadoop.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/tranquility",
+      "source_title": "Tranquility",
+      "normalized_path": "/ingestion/tranquility",
+      "converted_file": "ingestion/tranquility.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/standalone-realtime",
+      "source_title": "Realtime Process",
+      "normalized_path": "/ingestion/standalone-realtime",
+      "converted_file": "ingestion/standalone-realtime.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/tasks",
+      "source_title": "Task reference",
+      "normalized_path": "/ingestion/tasks",
+      "converted_file": "ingestion/tasks.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/faq",
+      "source_title": "Ingestion troubleshooting FAQ",
+      "normalized_path": "/ingestion/faq",
+      "converted_file": "ingestion/faq.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/streaming",
+      "source_title": "Streaming ingestion",
+      "normalized_path": "/ingestion/streaming",
+      "converted_file": "ingestion/streaming.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/partitioning",
+      "source_title": "Partitioning",
+      "normalized_path": "/ingestion/partitioning",
+      "converted_file": "ingestion/partitioning.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/schema-model",
+      "source_title": "Druid schema model",
+      "normalized_path": "/ingestion/schema-model",
+      "converted_file": "ingestion/schema-model.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/supervisor",
+      "source_title": "Supervisor",
+      "normalized_path": "/ingestion/supervisor",
+      "converted_file": "ingestion/supervisor.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/native-batch-firehose",
+      "source_title": "JSON-based batch ingestion with firehose (Deprecated)",
+      "normalized_path": "/ingestion/native-batch-firehose",
+      "converted_file": "ingestion/native-batch-firehose.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/index",
+      "source_title": "Ingestion overview",
+      "normalized_path": "/ingestion/index",
+      "converted_file": "ingestion/index.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/data-formats",
+      "source_title": "Source input formats",
+      "normalized_path": "/ingestion/data-formats",
+      "converted_file": "ingestion/data-formats.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/input-sources",
+      "source_title": "Input sources",
+      "normalized_path": "/ingestion/input-sources",
+      "converted_file": "ingestion/input-sources.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/schema-design",
+      "source_title": "Schema design tips",
+      "normalized_path": "/ingestion/schema-design",
+      "converted_file": "ingestion/schema-design.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/ingestion-spec",
+      "source_title": "Ingestion spec reference",
+      "normalized_path": "/ingestion/ingestion-spec",
+      "converted_file": "ingestion/ingestion-spec.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/kafka-ingestion",
+      "source_title": "Apache Kafka ingestion",
+      "normalized_path": "/ingestion/kafka-ingestion",
+      "converted_file": "ingestion/kafka-ingestion.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/kinesis-ingestion",
+      "source_title": "Amazon Kinesis ingestion",
+      "normalized_path": "/ingestion/kinesis-ingestion",
+      "converted_file": "ingestion/kinesis-ingestion.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/concurrent-append-replace",
+      "source_title": "Concurrent append and replace",
+      "normalized_path": "/ingestion/concurrent-append-replace",
+      "converted_file": "ingestion/concurrent-append-replace.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/native-batch",
+      "source_title": "JSON-based batch",
+      "normalized_path": "/ingestion/native-batch",
+      "converted_file": "ingestion/native-batch.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/native-batch-simple-task",
+      "source_title": "JSON-based batch simple task indexing",
+      "normalized_path": "/ingestion/native-batch-simple-task",
+      "converted_file": "ingestion/native-batch-simple-task.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/ingestion/rollup",
+      "source_title": "Data rollup",
+      "normalized_path": "/ingestion/rollup",
+      "converted_file": "ingestion/rollup.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/design/extensions-contrib/dropwizard",
+      "source_title": "Dropwizard metrics emitter",
+      "normalized_path": "/design/extensions-contrib/dropwizard",
+      "converted_file": "design/extensions-contrib/dropwizard.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/rabbit-stream-ingestion",
+      "source_title": "RabbitMQ superstream ingestion",
+      "normalized_path": "/development/extensions-contrib/rabbit-stream-ingestion",
+      "converted_file": "development/extensions-contrib/rabbit-stream-ingestion.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/influxdb-emitter",
+      "source_title": "InfluxDB Emitter",
+      "normalized_path": "/development/extensions-contrib/influxdb-emitter",
+      "converted_file": "development/extensions-contrib/influxdb-emitter.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/cloudfiles",
+      "source_title": "Rackspace Cloud Files",
+      "normalized_path": "/development/extensions-contrib/cloudfiles",
+      "converted_file": "development/extensions-contrib/cloudfiles.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/cassandra",
+      "source_title": "Apache Cassandra",
+      "normalized_path": "/development/extensions-contrib/cassandra",
+      "converted_file": "development/extensions-contrib/cassandra.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/druid-opa-authorizer",
+      "source_title": "Open Policy Agent (OPA) Authorizer",
+      "normalized_path": "/development/extensions-contrib/druid-opa-authorizer",
+      "converted_file": "development/extensions-contrib/druid-opa-authorizer.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/consul",
+      "source_title": "Consul-based Service Discovery",
+      "normalized_path": "/development/extensions-contrib/consul",
+      "converted_file": "development/extensions-contrib/consul.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/prometheus",
+      "source_title": "Prometheus Emitter",
+      "normalized_path": "/development/extensions-contrib/prometheus",
+      "converted_file": "development/extensions-contrib/prometheus.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/druid-exact-count-bitmap",
+      "source_title": "Exact Count Bitmap",
+      "normalized_path": "/development/extensions-contrib/druid-exact-count-bitmap",
+      "converted_file": "development/extensions-contrib/druid-exact-count-bitmap.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/sqlserver",
+      "source_title": "Microsoft SQLServer",
+      "normalized_path": "/development/extensions-contrib/sqlserver",
+      "converted_file": "development/extensions-contrib/sqlserver.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/compressed-big-decimal",
+      "source_title": "Compressed Big Decimal",
+      "normalized_path": "/development/extensions-contrib/compressed-big-decimal",
+      "converted_file": "development/extensions-contrib/compressed-big-decimal.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/tdigestsketch-quantiles",
+      "source_title": "T-Digest Quantiles Sketch module",
+      "normalized_path": "/development/extensions-contrib/tdigestsketch-quantiles",
+      "converted_file": "development/extensions-contrib/tdigestsketch-quantiles.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/ambari-metrics-emitter",
+      "source_title": "Ambari Metrics Emitter",
+      "normalized_path": "/development/extensions-contrib/ambari-metrics-emitter",
+      "converted_file": "development/extensions-contrib/ambari-metrics-emitter.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/ddsketch-quantiles",
+      "source_title": "DDSketches for Approximate Quantiles module",
+      "normalized_path": "/development/extensions-contrib/ddsketch-quantiles",
+      "converted_file": "development/extensions-contrib/ddsketch-quantiles.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/aliyun-oss-extensions",
+      "source_title": "Aliyun OSS",
+      "normalized_path": "/development/extensions-contrib/aliyun-oss-extensions",
+      "converted_file": "development/extensions-contrib/aliyun-oss-extensions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/delta-lake",
+      "source_title": "Delta Lake extension",
+      "normalized_path": "/development/extensions-contrib/delta-lake",
+      "converted_file": "development/extensions-contrib/delta-lake.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/momentsketch-quantiles",
+      "source_title": "Moment Sketches for Approximate Quantiles module",
+      "normalized_path": "/development/extensions-contrib/momentsketch-quantiles",
+      "converted_file": "development/extensions-contrib/momentsketch-quantiles.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/kafka-emitter",
+      "source_title": "Kafka Emitter",
+      "normalized_path": "/development/extensions-contrib/kafka-emitter",
+      "converted_file": "development/extensions-contrib/kafka-emitter.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/tsfile",
+      "source_title": "Apache TsFile input format",
+      "normalized_path": "/development/extensions-contrib/tsfile",
+      "converted_file": "development/extensions-contrib/tsfile.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/spectator-histogram",
+      "source_title": "Spectator Histogram module",
+      "normalized_path": "/development/extensions-contrib/spectator-histogram",
+      "converted_file": "development/extensions-contrib/spectator-histogram.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/gce-extensions",
+      "source_title": "GCE Extensions",
+      "normalized_path": "/development/extensions-contrib/gce-extensions",
+      "converted_file": "development/extensions-contrib/gce-extensions.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/moving-average-query",
+      "source_title": "Moving Average Query",
+      "normalized_path": "/development/extensions-contrib/moving-average-query",
+      "converted_file": "development/extensions-contrib/moving-average-query.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/statsd",
+      "source_title": "StatsD Emitter",
+      "normalized_path": "/development/extensions-contrib/statsd",
+      "converted_file": "development/extensions-contrib/statsd.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/time-min-max",
+      "source_title": "Timestamp Min/Max aggregators",
+      "normalized_path": "/development/extensions-contrib/time-min-max",
+      "converted_file": "development/extensions-contrib/time-min-max.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/influx",
+      "source_title": "InfluxDB Line Protocol Input Format",
+      "normalized_path": "/development/extensions-contrib/influx",
+      "converted_file": "development/extensions-contrib/influx.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/graphite",
+      "source_title": "Graphite Emitter",
+      "normalized_path": "/development/extensions-contrib/graphite",
+      "converted_file": "development/extensions-contrib/graphite.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/redis-cache",
+      "source_title": "Druid Redis Cache",
+      "normalized_path": "/development/extensions-contrib/redis-cache",
+      "converted_file": "development/extensions-contrib/redis-cache.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/openlineage-emitter",
+      "source_title": "OpenLineage Emitter",
+      "normalized_path": "/development/extensions-contrib/openlineage-emitter",
+      "converted_file": "development/extensions-contrib/openlineage-emitter.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/thrift",
+      "source_title": "Thrift",
+      "normalized_path": "/development/extensions-contrib/thrift",
+      "converted_file": "development/extensions-contrib/thrift.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/druid-ranger-security",
+      "source_title": "Apache Ranger Security",
+      "normalized_path": "/development/extensions-contrib/druid-ranger-security",
+      "converted_file": "development/extensions-contrib/druid-ranger-security.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/distinctcount",
+      "source_title": "DistinctCount Aggregator",
+      "normalized_path": "/development/extensions-contrib/distinctcount",
+      "converted_file": "development/extensions-contrib/distinctcount.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/iceberg",
+      "source_title": "Iceberg extension",
+      "normalized_path": "/development/extensions-contrib/iceberg",
+      "converted_file": "development/extensions-contrib/iceberg.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-contrib/opentsdb-emitter",
+      "source_title": "OpenTSDB Emitter",
+      "normalized_path": "/development/extensions-contrib/opentsdb-emitter",
+      "converted_file": "development/extensions-contrib/opentsdb-emitter.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/datasketches-hll",
+      "source_title": "DataSketches HLL Sketch module",
+      "normalized_path": "/development/extensions-core/datasketches-hll",
+      "converted_file": "development/extensions-core/datasketches-hll.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/azure",
+      "source_title": "Microsoft Azure",
+      "normalized_path": "/development/extensions-core/azure",
+      "converted_file": "development/extensions-core/azure.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/google",
+      "source_title": "Google Cloud Storage",
+      "normalized_path": "/development/extensions-core/google",
+      "converted_file": "development/extensions-core/google.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/examples",
+      "source_title": "Extension Examples",
+      "normalized_path": "/development/extensions-core/examples",
+      "converted_file": "development/extensions-core/examples.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/test-stats",
+      "source_title": "Test stats aggregators",
+      "normalized_path": "/development/extensions-core/test-stats",
+      "converted_file": "development/extensions-core/test-stats.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/s3",
+      "source_title": "S3-compatible",
+      "normalized_path": "/development/extensions-core/s3",
+      "converted_file": "development/extensions-core/s3.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/parquet",
+      "source_title": "Apache Parquet Extension",
+      "normalized_path": "/development/extensions-core/parquet",
+      "converted_file": "development/extensions-core/parquet.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/druid-aws-rds",
+      "source_title": "Druid AWS RDS Module",
+      "normalized_path": "/development/extensions-core/druid-aws-rds",
+      "converted_file": "development/extensions-core/druid-aws-rds.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/kubernetes",
+      "source_title": "Kubernetes",
+      "normalized_path": "/development/extensions-core/kubernetes",
+      "converted_file": "development/extensions-core/kubernetes.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/avro",
+      "source_title": "Apache Avro",
+      "normalized_path": "/development/extensions-core/avro",
+      "converted_file": "development/extensions-core/avro.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/simple-client-sslcontext",
+      "source_title": "Simple SSLContext Provider Module",
+      "normalized_path": "/development/extensions-core/simple-client-sslcontext",
+      "converted_file": "development/extensions-core/simple-client-sslcontext.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/druid-lookups",
+      "source_title": "Cached Lookup Module",
+      "normalized_path": "/development/extensions-core/druid-lookups",
+      "converted_file": "development/extensions-core/druid-lookups.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/approximate-histograms",
+      "source_title": "Approximate Histogram aggregators",
+      "normalized_path": "/development/extensions-core/approximate-histograms",
+      "converted_file": "development/extensions-core/approximate-histograms.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/stats",
+      "source_title": "Stats aggregator",
+      "normalized_path": "/development/extensions-core/stats",
+      "converted_file": "development/extensions-core/stats.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/druid-kerberos",
+      "source_title": "Kerberos",
+      "normalized_path": "/development/extensions-core/druid-kerberos",
+      "converted_file": "development/extensions-core/druid-kerberos.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/datasketches-tuple",
+      "source_title": "DataSketches Tuple Sketch module",
+      "normalized_path": "/development/extensions-core/datasketches-tuple",
+      "converted_file": "development/extensions-core/datasketches-tuple.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/postgresql",
+      "source_title": "PostgreSQL metadata store",
+      "normalized_path": "/development/extensions-core/postgresql",
+      "converted_file": "development/extensions-core/postgresql.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/catalog",
+      "source_title": "Catalog",
+      "normalized_path": "/development/extensions-core/catalog",
+      "converted_file": "development/extensions-core/catalog.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/datasketches-quantiles",
+      "source_title": "DataSketches Quantiles Sketch module",
+      "normalized_path": "/development/extensions-core/datasketches-quantiles",
+      "converted_file": "development/extensions-core/datasketches-quantiles.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/datasketches-theta",
+      "source_title": "DataSketches Theta Sketch module",
+      "normalized_path": "/development/extensions-core/datasketches-theta",
+      "converted_file": "development/extensions-core/datasketches-theta.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/orc",
+      "source_title": "ORC Extension",
+      "normalized_path": "/development/extensions-core/orc",
+      "converted_file": "development/extensions-core/orc.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/druid-basic-security",
+      "source_title": "Basic Security",
+      "normalized_path": "/development/extensions-core/druid-basic-security",
+      "converted_file": "development/extensions-core/druid-basic-security.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/datasketches-extension",
+      "source_title": "DataSketches extension",
+      "normalized_path": "/development/extensions-core/datasketches-extension",
+      "converted_file": "development/extensions-core/datasketches-extension.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/mysql",
+      "source_title": "MySQL metadata store",
+      "normalized_path": "/development/extensions-core/mysql",
+      "converted_file": "development/extensions-core/mysql.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/k8s-jobs",
+      "source_title": "MM-less Druid in K8s",
+      "normalized_path": "/development/extensions-core/k8s-jobs",
+      "converted_file": "development/extensions-core/k8s-jobs.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/hdfs",
+      "source_title": "HDFS",
+      "normalized_path": "/development/extensions-core/hdfs",
+      "converted_file": "development/extensions-core/hdfs.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/datasketches-kll",
+      "source_title": "DataSketches KLL Sketch module",
+      "normalized_path": "/development/extensions-core/datasketches-kll",
+      "converted_file": "development/extensions-core/datasketches-kll.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/druid-pac4j",
+      "source_title": "Druid pac4j based Security extension",
+      "normalized_path": "/development/extensions-core/druid-pac4j",
+      "converted_file": "development/extensions-core/druid-pac4j.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/protobuf",
+      "source_title": "Protobuf",
+      "normalized_path": "/development/extensions-core/protobuf",
+      "converted_file": "development/extensions-core/protobuf.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/development/extensions-core/bloom-filter",
+      "source_title": "Bloom Filter",
+      "normalized_path": "/development/extensions-core/bloom-filter",
+      "converted_file": "development/extensions-core/bloom-filter.mdx",
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-spark",
+      "normalized_path": "/comparisons/druid-vs-spark",
+      "status": "excluded",
+      "notes": "Not linked from Druid docs navigation or in-page links"
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-sql-on-hadoop",
+      "normalized_path": "/comparisons/druid-vs-sql-on-hadoop",
+      "status": "excluded",
+      "notes": "Not linked from Druid docs navigation or in-page links"
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-elasticsearch",
+      "normalized_path": "/comparisons/druid-vs-elasticsearch",
+      "status": "excluded",
+      "notes": "Not linked from Druid docs navigation or in-page links"
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-key-value",
+      "normalized_path": "/comparisons/druid-vs-key-value",
+      "status": "excluded",
+      "notes": "Not linked from Druid docs navigation or in-page links"
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-redshift",
+      "normalized_path": "/comparisons/druid-vs-redshift",
+      "status": "excluded",
+      "notes": "Not linked from Druid docs navigation or in-page links"
+    },
+    {
+      "source_url": "https://druid.apache.org/docs/latest/comparisons/druid-vs-kudu",
+      "normalized_path": "/comparisons/druid-vs-kudu",
+      "status": "excluded",
+      "notes": "Not linked from Druid docs navigation or in-page links"
+    }
+  ]
+}

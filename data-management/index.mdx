@@ -1,0 +1,14 @@
+---
+title: Data management
+sidebarTitle: Overview
+---
+
+Apache® Druid stores data [partitioned by time chunk](/design/storage) in immutable
+files called [segments](/design/segments). Data management operations involving replacing, or deleting,
+these segments include:
+
+- [Updates](/data-management/update) to existing data.
+- [Deletion](/data-management/delete) of existing data.
+- [Schema changes](/data-management/schema-changes) for new and existing data.
+- [Compaction](/data-management/compaction) and [automatic compaction](/data-management/automatic-compaction), which reindex existing data to
+  optimize storage footprint and performance.

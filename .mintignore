@@ -1,0 +1,10 @@
+mstack/
+mirror/
+config.json
+*_report.*
+br.txt
+br_redirects.json
+scripts/
+migration-flags.md
+design-notes.md
+redesign-brief.md
